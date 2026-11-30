@@ -16,7 +16,7 @@ namespace MohawkGame2D
         public void Setup()
         {
             Window.SetTitle("platformer game");
-            Window.SetSize(1920, 1080);
+            Window.SetSize(720, 1280);
         }
 
         /// <summary>
