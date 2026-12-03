@@ -20,7 +20,9 @@ namespace MohawkGame2D
         public void Setup()
         {
             playerCentre.X = Window.Width / 2;
-            playerCentre.Y = 1250;
+            playerCentre.Y = 1220;
+            playerVelocity = new Vector2(360,180);
+            verticalSpeed = baseSpeed;
         }
 
         public void Update()
@@ -46,8 +48,16 @@ namespace MohawkGame2D
             if (Input.IsKeyboardKeyDown(KeyboardKey.W) && isPlayerGrounded == true)
             {
 
+            if (isPlayerGrounded == false)
+            {
+                jumpDelay += Time.DeltaTime;
+                Gravity();
             }
-            if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false)
+            //if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false) // && Colliding with Ground
+            //{
+            //    playerCentre.Y -= gravity * Time.DeltaTime;
+            //    yplayerCentre.Y -= direction.Y * speed * Time.DeltaTime;
+            //}
                 // if player isn't grounded, max height is achieved AND speed doesn't equal 0 
                     // lower player jump height and speed until value is 0 or player is grounded
 
