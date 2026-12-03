@@ -6,27 +6,38 @@ namespace MohawkGame2D
     public class Character
     {
         public Vector2 playerCentre;
-        public Vector2 playerGravity;
+        public float gravity = 100f;
+        public float verticalSpeed = 0f;
         public Vector2 playerVelocity;
+        public float baseSpeed = 50;
         public int playerHeight;
         public int playerWidth;
         public bool isPlayerGrounded;
+        public float baseJumpDelay = 0.5f;
+        public float jumpDelay = 0f; 
 
-        public Character()      // put in "this." all variables
+        public Character(Vector2 playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
         {
-
+            this. playerCentre = new Vector2();
+            this. playerVelocity = new Vector2();
+            this.playerHeight = playerHeight;
+            this.playerWidth = playerWidth;
+            this.isPlayerGrounded = isPlayerGrounded;
         }
 
         public void Setup()
         {
             playerCentre.X = Window.Width / 2;
-            playerCentre.Y = 1250;
+            playerCentre.Y = 1020;
+            playerVelocity = new Vector2(360,180);
+            verticalSpeed = baseSpeed;
         }
 
         public void Update()
         {
             DrawCharacter();
             Movement();
+          
         }
 
         public void DrawCharacter()
@@ -43,15 +54,42 @@ namespace MohawkGame2D
 
             // Jump
             // Gave players multiple options based on how they like their control scheme. Could add button mapping but that sounds like a lot of work :/
-            if (Input.IsKeyboardKeyDown(KeyboardKey.W) && isPlayerGrounded == true)
-            {
 
+            
+            // Initate jump
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision() == true)
+            {
+                //playerVelocity.X -= speed * 10;
+                isPlayerGrounded = false;
             }
-            if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false)
+            // Land on the surface
+            if (isPlayerGrounded == false && Collision() == true && jumpDelay >= baseJumpDelay)
+            {
+                isPlayerGrounded = true;
+                jumpDelay = 0;
+                playerVelocity = Vector2.Zero;
+            }
+
+            if (isPlayerGrounded == false)
+            {
+                jumpDelay += Time.DeltaTime;
+                Gravity();
+            }
+            if (isPlayerGrounded == true && jumpDelay >= baseJumpDelay)
+            {
+                playerCentre.Y = 1030;
+                playerVelocity.Y = 0;
+            }
+            //if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false) // && Colliding with Ground
+            //{
+            //    playerCentre.Y -= gravity * Time.DeltaTime;
+            //    yplayerCentre.Y -= direction.Y * speed * Time.DeltaTime;
+            //}
                 // if player isn't grounded, max height is achieved AND speed doesn't equal 0 
                     // lower player jump height and speed until value is 0 or player is grounded
 
             // Left
+
             if (Input.IsKeyboardKeyDown(KeyboardKey.A) && playerCentre.X > 0 || Input.IsKeyboardKeyDown(KeyboardKey.Left) && playerCentre.X > 0)
             {
                 playerCentre.X -= playerVelocity.X * Time.DeltaTime;
@@ -63,9 +101,26 @@ namespace MohawkGame2D
                 playerCentre.X += playerVelocity.X * Time.DeltaTime;
             }
         }
-        public void Collision()
+
+        public void Gravity()
         {
-            
+            Console.WriteLine(playerVelocity);
+            // Apply gravity
+            playerVelocity.Y -= gravity * Time.DeltaTime;
+
+            // Update position
+            playerCentre.Y -= playerVelocity.Y * Time.DeltaTime;
+        }
+
+        public bool Collision()
+        {
+            if (playerCentre.Y >= Window.Height - playerHeight)
+            {
+                return true;
+            }
+                
+
+            return false;
         }
     }
 }
