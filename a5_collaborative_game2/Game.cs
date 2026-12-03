@@ -13,10 +13,20 @@ namespace MohawkGame2D
         /// <summary>
         ///     Setup runs once before the game loop begins.
         /// </summary>
+        /// 
+
+        Character player = new Character(
+            new Vector2(360, 1250), // Starting position
+            new Vector2(0, 0),      // starting velocity
+            60,                     // height
+            30,                     // width
+            true
+            );
         public void Setup()
         {
             Window.SetTitle("platformer game");
             Window.SetSize(720, 1280);
+            player.Setup();
         }
 
         /// <summary>
@@ -25,32 +35,16 @@ namespace MohawkGame2D
         public void Update()
         {
             Window.ClearBackground(255, 255, 255);
-
-            Level_1 level = new Level_1();
-            Collision[] hitboxes = new Collision[level.platforms_1.Length];
-
-            level.Update();
-
+            
+            Collision[] hitboxes = new Collision[1];
             for (int i = 0; i < hitboxes.Length; i++)
             {
                 hitboxes[i] = new Collision();
-                hitboxes[i].position = level.platforms_1[i].position;
-                hitboxes[i].size = level.platforms_1[i].size;
+                hitboxes[i].position = new Vector2((Window.Size.X / 2), (Window.Size.Y / 2));
+                hitboxes[i].size = new Vector2((Window.Size.X / 2), (Window.Size.Y / 2));
 
                 hitboxes[i].Update();
             }
-
-
-
-            //Collision[] hitboxes = new Collision[1];
-            //for (int i = 0; i < hitboxes.Length; i++)
-            //{
-               // hitboxes[i] = new Collision();
-                //hitboxes[i].position = new Vector2((Window.Size.X / 2), (Window.Size.Y / 2));
-                //hitboxes[i].size = new Vector2((Window.Size.X / 2), (Window.Size.Y / 2));
-
-                //hitboxes[i].Update();
-            //}
         }
     }
 
