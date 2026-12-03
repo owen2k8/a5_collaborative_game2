@@ -6,7 +6,7 @@ using System.Text;
 namespace MohawkGame2D
 {
 
-    public class Character
+    public class Anim
     {
 
         string sheet = "temp"; //should be texture2d but do this later

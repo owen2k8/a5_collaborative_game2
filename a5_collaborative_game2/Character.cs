@@ -6,7 +6,7 @@ namespace MohawkGame2D
     public class Character
     {
         public Vector2 playerCentre;
-        public float gravity = 100f;
+        public float gravity = 500f;
         public float verticalSpeed = 0f;
         public Vector2 playerVelocity;
         public float baseSpeed = 50;
@@ -14,11 +14,15 @@ namespace MohawkGame2D
         public int playerWidth;
         public bool isPlayerGrounded;
         public float baseJumpDelay = 0.5f;
-        public float jumpDelay = 0f; 
+        public float jumpDelay = 0f;
 
-        public Character(Vector2 playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
+
+        public float y_ground = 0;
+
+
+        public Character(Vector2 g_playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
         {
-            this. playerCentre = new Vector2();
+            this. playerCentre = g_playerCentre;
             this. playerVelocity = new Vector2();
             this.playerHeight = playerHeight;
             this.playerWidth = playerWidth;
@@ -27,8 +31,8 @@ namespace MohawkGame2D
 
         public void Setup()
         {
-            playerCentre.X = Window.Width / 2;
-            playerCentre.Y = 1020;
+            //playerCentre.X = Window.Width / 2;
+            //playerCentre.Y = 1020;
             playerVelocity = new Vector2(360,180);
             verticalSpeed = baseSpeed;
         }
@@ -37,7 +41,7 @@ namespace MohawkGame2D
         {
             DrawCharacter();
             Movement();
-          
+            Console.WriteLine(playerVelocity);
         }
 
         public void DrawCharacter()
@@ -67,7 +71,8 @@ namespace MohawkGame2D
             {
                 isPlayerGrounded = true;
                 jumpDelay = 0;
-                playerVelocity = Vector2.Zero;
+                playerVelocity = new Vector2(360, 180);
+                //what changes
             }
 
             if (isPlayerGrounded == false)
@@ -78,7 +83,7 @@ namespace MohawkGame2D
             if (isPlayerGrounded == true && jumpDelay >= baseJumpDelay)
             {
                 playerCentre.Y = 1030;
-                playerVelocity.Y = 0;
+                playerVelocity.Y = 180;
             }
             //if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false) // && Colliding with Ground
             //{
@@ -104,7 +109,7 @@ namespace MohawkGame2D
 
         public void Gravity()
         {
-            Console.WriteLine(playerVelocity);
+            //Console.WriteLine(playerVelocity);
             // Apply gravity
             playerVelocity.Y -= gravity * Time.DeltaTime;
 
@@ -114,7 +119,7 @@ namespace MohawkGame2D
 
         public bool Collision()
         {
-            if (playerCentre.Y >= Window.Height - playerHeight)
+            if (playerCentre.Y >= y_ground - playerHeight)
             {
                 return true;
             }
