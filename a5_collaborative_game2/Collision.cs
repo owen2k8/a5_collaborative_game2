@@ -16,6 +16,7 @@ namespace MohawkGame2D
         {
 
             Character player = game.GetPlayer();
+            player.x_ground = position.X;
             player.y_ground = position.Y;
 
             Draw.Rectangle(position, size);

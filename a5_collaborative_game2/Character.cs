@@ -17,6 +17,7 @@ namespace MohawkGame2D
         public float jumpDelay = 0f;
 
 
+        public float x_ground = 0;
         public float y_ground = 0;
 
 
