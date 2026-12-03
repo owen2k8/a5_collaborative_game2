@@ -6,7 +6,7 @@ namespace MohawkGame2D
     public class Character
     {
         public Vector2 playerCentre;
-        public float gravity = 100f;
+        public float gravity = 500f;
         public float verticalSpeed = 0f;
         public Vector2 playerVelocity;
         public float baseSpeed = 50;
@@ -14,12 +14,12 @@ namespace MohawkGame2D
         public int playerWidth;
         public bool isPlayerGrounded;
         public float baseJumpDelay = 0.5f;
-        public float jumpDelay = 0f; 
+        public float jumpDelay = 0f;
 
-        public Character(Vector2 playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
+        public Character(Vector2 g_playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
         {
-            this. playerCentre = new Vector2();
-            this. playerVelocity = new Vector2();
+            this.playerCentre = g_playerCentre;
+            this.playerVelocity = new Vector2();
             this.playerHeight = playerHeight;
             this.playerWidth = playerWidth;
             this.isPlayerGrounded = isPlayerGrounded;
@@ -27,9 +27,7 @@ namespace MohawkGame2D
 
         public void Setup()
         {
-            playerCentre.X = Window.Width / 2;
-            playerCentre.Y = 1020;
-            playerVelocity = new Vector2(360,180);
+            playerVelocity = new Vector2(360, 180);
             verticalSpeed = baseSpeed;
         }
 
@@ -37,7 +35,7 @@ namespace MohawkGame2D
         {
             DrawCharacter();
             Movement();
-          
+            Collision();
         }
 
         public void DrawCharacter()
@@ -55,9 +53,9 @@ namespace MohawkGame2D
             // Jump
             // Gave players multiple options based on how they like their control scheme. Could add button mapping but that sounds like a lot of work :/
 
-            
+
             // Initate jump
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision() == true)
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision() == true || Input.IsKeyboardKeyPressed(KeyboardKey.Space) && isPlayerGrounded == true && Collision() == true || Input.IsKeyboardKeyPressed(KeyboardKey.Up) && isPlayerGrounded == true && Collision() == true)
             {
                 //playerVelocity.X -= speed * 10;
                 isPlayerGrounded = false;

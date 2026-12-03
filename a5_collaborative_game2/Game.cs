@@ -16,7 +16,7 @@ namespace MohawkGame2D
         /// 
 
         Character player = new Character(
-            new Vector2(360, 1250), // Starting position
+            new Vector2(330, 1250), // Starting position
             new Vector2(0, 0),      // starting velocity
             60,                     // height
             30,                     // width
@@ -40,8 +40,8 @@ namespace MohawkGame2D
             for (int i = 0; i < hitboxes.Length; i++)
             {
                 hitboxes[i] = new Collision();
-                hitboxes[i].position = new Vector2((Window.Size.X / 2), (Window.Size.Y / 2));
-                hitboxes[i].size = new Vector2((Window.Size.X / 2), (Window.Size.Y / 2));
+                hitboxes[i].position = new Vector2((0), (1270));
+                hitboxes[i].size = new Vector2((1280), (10));
 
                 hitboxes[i].Update();
             }
