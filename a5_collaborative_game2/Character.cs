@@ -42,7 +42,7 @@ namespace MohawkGame2D
         {
             DrawCharacter();
             Movement();
-            Console.WriteLine(playerVelocity);
+            Console.WriteLine(isPlayerGrounded);
         }
 
         public void DrawCharacter()
