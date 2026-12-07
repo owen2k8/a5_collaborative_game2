@@ -11,6 +11,8 @@ namespace MohawkGame2D
         public Vector2 position = new Vector2(0, 0);
         public Vector2 size = new Vector2(0, 0);
 
+        public Vector2 top_left = new Vector2();
+        public Vector2 top_right = new Vector2();
 
         public void Update(Game game)
         {
@@ -20,6 +22,8 @@ namespace MohawkGame2D
             player.y_ground = position.Y;
 
             Draw.Rectangle(position, size);
+            Draw.Circle(top_left.X, top_left.Y, 5);
+            Draw.Circle(top_right.X, top_right.Y, 5);
         }
 
     }
