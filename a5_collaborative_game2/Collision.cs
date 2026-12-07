@@ -11,8 +11,8 @@ namespace MohawkGame2D
         public Vector2 position = new Vector2(0, 0);
         public Vector2 size = new Vector2(0, 0);
 
-        public Vector2 top_left = new Vector2();
-        public Vector2 top_right = new Vector2();
+        //public Vector2 top_left = new Vector2();
+        //public Vector2 top_right = new Vector2();
 
         public void Update(Game game)
         {
