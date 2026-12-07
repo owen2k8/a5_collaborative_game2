@@ -164,13 +164,14 @@ namespace MohawkGame2D
             {
                 if (character_bottom_left.X <  x_ground_left[i].X && character_bottom_right.X > x_ground_right[i].X)
                 {
-                    if (playerCentre.Y >= (y_ground - playerHeight))
+                    if (playerCentre.Y >= (y_ground_new[i] - playerHeight))
                     {
                         return true;
                     }
                 }
             }
 
+            Console.WriteLine("false");
             return false;
         }
     }
