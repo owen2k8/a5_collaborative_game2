@@ -12,8 +12,13 @@ namespace MohawkGame2D
         public Vector2 size = new Vector2(0, 0);
 
 
-        public void Update()
+        public void Update(Game game)
         {
+
+            Character player = game.GetPlayer();
+            player.x_ground = position.X;
+            player.y_ground = position.Y;
+
             Draw.Rectangle(position, size);
         }
 

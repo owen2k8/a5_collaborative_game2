@@ -16,10 +16,10 @@ namespace MohawkGame2D
         public float baseJumpDelay = 0.5f;
         public float jumpDelay = 0f;
 
-        public Character(Vector2 g_playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
+        public Character(Vector2 playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
         {
-            this.playerCentre = g_playerCentre;
-            this.playerVelocity = new Vector2();
+            this. playerCentre = g_playerCentre;
+            this. playerVelocity = new Vector2();
             this.playerHeight = playerHeight;
             this.playerWidth = playerWidth;
             this.isPlayerGrounded = isPlayerGrounded;
@@ -65,7 +65,8 @@ namespace MohawkGame2D
             {
                 isPlayerGrounded = true;
                 jumpDelay = 0;
-                playerVelocity = Vector2.Zero;
+                playerVelocity = new Vector2(360, 180);
+                //what changes
             }
 
             if (isPlayerGrounded == false)
@@ -76,7 +77,7 @@ namespace MohawkGame2D
             if (isPlayerGrounded == true && jumpDelay >= baseJumpDelay)
             {
                 playerCentre.Y = 1030;
-                playerVelocity.Y = 0;
+                playerVelocity.Y = 180;
             }
             //if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false) // && Colliding with Ground
             //{
@@ -102,7 +103,7 @@ namespace MohawkGame2D
 
         public void Gravity()
         {
-            Console.WriteLine(playerVelocity);
+            //Console.WriteLine(playerVelocity);
             // Apply gravity
             playerVelocity.Y -= gravity * Time.DeltaTime;
 
@@ -112,7 +113,7 @@ namespace MohawkGame2D
 
         public bool Collision()
         {
-            if (playerCentre.Y >= Window.Height - playerHeight)
+            if (playerCentre.Y >= y_ground - playerHeight)
             {
                 return true;
             }

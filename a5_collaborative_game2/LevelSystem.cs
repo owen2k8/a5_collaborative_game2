@@ -18,7 +18,7 @@ namespace MohawkGame2D
 
                 if (i == 0)
                 {
-                    platforms_1[i].position = new Vector2(100, 900);
+                    platforms_1[i].position = new Vector2(100, 700);
                     platforms_1[i].size = new Vector2(100, 100);
                 }
                 else if (i == 1)

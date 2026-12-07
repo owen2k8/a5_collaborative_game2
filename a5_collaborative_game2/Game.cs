@@ -16,12 +16,19 @@ namespace MohawkGame2D
         /// 
 
         Character player = new Character(
-            new Vector2(330, 1250), // Starting position
+            new Vector2(200, 450), // Starting position
             new Vector2(0, 0),      // starting velocity
             60,                     // height
             30,                     // width
             true
             );
+
+
+        public Character GetPlayer()
+        {
+            return player;
+        }
+
         public void Setup()
         {
             Window.SetTitle("platformer game");
@@ -36,14 +43,16 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(255, 255, 255);
             
+            player.Update();
+
             Collision[] hitboxes = new Collision[1];
             for (int i = 0; i < hitboxes.Length; i++)
             {
                 hitboxes[i] = new Collision();
-                hitboxes[i].position = new Vector2((0), (1270));
-                hitboxes[i].size = new Vector2((1280), (10));
+                hitboxes[i].position = new Vector2(200, 500);
+                hitboxes[i].size = new Vector2(400,20);
 
-                hitboxes[i].Update();
+                hitboxes[i].Update(this);
             }
         }
     }
