@@ -60,7 +60,23 @@ namespace MohawkGame2D
                 hitboxes[i].top_left = platforms.platforms_1[i].top_left;
                 hitboxes[i].top_right = platforms.platforms_1[i].top_right;
 
+                for (int index = 0; i < player.x_ground_left.Length; index++)
+                {
+                    if (player.x_ground_left[index] == new Vector2(0, 0))
+                    {
+                        player.x_ground_left[index] = platforms.platforms_1[i].top_left;
+                        break;
+                    }
+                }
 
+                for (int index = 0; i < player.x_ground_right.Length; index++)
+                {
+                    if (player.x_ground_right[index] == new Vector2(0, 0))
+                    {
+                        player.x_ground_right[index] = platforms.platforms_1[i].top_right;
+                        break;
+                    }
+                }
 
                 hitboxes[i].Update(this);
             }

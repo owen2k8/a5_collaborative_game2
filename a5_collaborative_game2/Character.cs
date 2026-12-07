@@ -102,6 +102,7 @@ namespace MohawkGame2D
             {
                 //playerVelocity.X -= speed * 10;
                 isPlayerGrounded = false;
+                Console.WriteLine("1");
             }
             // Land on the surface
             if (isPlayerGrounded == false && Collision() == true && jumpDelay >= baseJumpDelay)
@@ -109,6 +110,7 @@ namespace MohawkGame2D
                 isPlayerGrounded = true;
                 jumpDelay = 0;
                 playerVelocity = new Vector2(360, 180);
+                Console.WriteLine("2");
             }
 
             if (isPlayerGrounded == false)
@@ -121,6 +123,7 @@ namespace MohawkGame2D
             {
                 playerCentre.Y = 1030;
                 playerVelocity.Y = 180;
+                Console.WriteLine("4");
             }
             //if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false) // && Colliding with Ground
             //{
@@ -156,11 +159,17 @@ namespace MohawkGame2D
 
         public bool Collision()
         {
-            if (playerCentre.Y >= (y_ground - playerHeight))
+            
+            for (int i = 0; i < x_ground_left.Length; i++)
             {
-                return true;
+                if (character_bottom_left.X <  x_ground_left[i].X && character_bottom_right.X > x_ground_right[i].X)
+                {
+                    if (playerCentre.Y >= (y_ground - playerHeight))
+                    {
+                        return true;
+                    }
+                }
             }
-                
 
             return false;
         }
