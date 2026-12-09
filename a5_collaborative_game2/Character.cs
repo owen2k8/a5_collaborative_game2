@@ -147,7 +147,7 @@ namespace MohawkGame2D
             foreach (Platform platform in allPlatforms)
             {
 
-                Console.WriteLine(platform);
+                Console.WriteLine(platform.position.X);
                 
                 float platLeft = platform.position.X;
                 float platRight = platform.position.X + platform.size.X;
