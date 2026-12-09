@@ -17,9 +17,9 @@ namespace MohawkGame2D
         public void Update(Game game)
         {
 
-            Character player = game.GetPlayer();
-            player.x_ground = position.X;
-            player.y_ground = position.Y;
+            //Character player = game.GetPlayer();
+            //player.x_ground = position.X;
+            //player.y_ground = position.Y;
 
             Draw.Rectangle(position, size);
             //Draw.Circle(top_left.X, top_left.Y, 5);

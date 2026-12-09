@@ -146,8 +146,6 @@ namespace MohawkGame2D
 
             foreach (Platform platform in allPlatforms)
             {
-
-                Console.WriteLine(platform.position.X);
                 
                 float platLeft = platform.position.X;
                 float platRight = platform.position.X + platform.size.X;
@@ -167,6 +165,7 @@ namespace MohawkGame2D
 
                 if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
                 {
+                    playerCentre.Y -= fromTop;
                     playerCentre.Y -= fromTop;
                     playerVelocity.Y = 0;
                     //isPlayerGrounded = true;
@@ -190,9 +189,11 @@ namespace MohawkGame2D
                     Console.WriteLine("3");
 
                     if (fromLeft < fromRight)
+                        Console.WriteLine("left");
                         playerCentre.X -= fromLeft;
                     else
-                        playerCentre.X += fromRight;
+                        Console.WriteLine("right");
+                    playerCentre.X += fromRight;
 
                     playerVelocity.X = 0;
 

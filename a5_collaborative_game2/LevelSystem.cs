@@ -108,6 +108,8 @@ namespace MohawkGame2D
                     platforms_1[i].size = new Vector2(50, 25);
                 }
 
+                //platforms_1[i].Update();
+
                 //  platforms_1[i] = new Platform();
 
                 //if (i == 0)
@@ -139,6 +141,12 @@ namespace MohawkGame2D
     {
         public Vector2 position = new Vector2();
         public Vector2 size = new Vector2();
+
+        public void Update()
+        {
+            
+            Draw.Rectangle(position, size);
+        }
 
         //public Vector2 top_left = new Vector2();
         //public Vector2 top_right = new Vector2();
