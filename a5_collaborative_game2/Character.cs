@@ -49,7 +49,7 @@ namespace MohawkGame2D
         {
             DrawCharacter();
             Movement(game);
-            Console.WriteLine(playerVelocity);
+            //Console.WriteLine(playerVelocity);
         }
 
         public void DrawCharacter()
@@ -61,7 +61,7 @@ namespace MohawkGame2D
 
         public void Movement(Game game)
         {
-            List<string> Platforms = game.GetPlatforms();
+            List<Platform> Platforms = game.GetPlatforms();
             Vector2 direction = Vector2.Normalize(playerVelocity);
             float speed = playerVelocity.Length();
 
@@ -70,13 +70,13 @@ namespace MohawkGame2D
 
 
             // Initate jump
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision() == true)
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision(Platforms) == true)
             {
                 //playerVelocity.X -= speed * 10;
                 isPlayerGrounded = false;
             }
             // Land on the surface
-            if (isPlayerGrounded == false && Collision() == true && jumpDelay >= baseJumpDelay)
+            if (isPlayerGrounded == false && Collision(Platforms) == true && jumpDelay >= baseJumpDelay)
             {
                 isPlayerGrounded = true;
                 jumpDelay = 0;
@@ -89,11 +89,14 @@ namespace MohawkGame2D
                 jumpDelay += Time.DeltaTime;
                 Gravity();
             }
-            if (isPlayerGrounded == true && jumpDelay >= baseJumpDelay)
-            {
-                playerCentre.Y = 1030;
-                playerVelocity.Y = 180;
-            }
+
+
+            //if (isPlayerGrounded == true && jumpDelay >= baseJumpDelay)
+            //{
+                //playerCentre.Y = 1030;
+                //playerVelocity.Y = 180;
+            //}
+
             //if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false) // && Colliding with Ground
             //{
             //    playerCentre.Y -= gravity * Time.DeltaTime;
@@ -143,6 +146,9 @@ namespace MohawkGame2D
 
             foreach (Platform platform in allPlatforms)
             {
+
+                Console.WriteLine(platform);
+                
                 float platLeft = platform.position.X;
                 float platRight = platform.position.X + platform.size.X;
                 float platTop = platform.position.Y;
@@ -156,14 +162,17 @@ namespace MohawkGame2D
                 float fromBottom = platBottom - playerTop;
                 float fromLeft = playerRight - platLeft;
                 float fromRight = platRight - playerLeft;
-                bool isVertical = (fromTop < fromLeft && fromTop < fromRight) //errors out but fixes if an or statement is here
-                                  (fromBottom < fromLeft && fromBottom < fromRight);
+                bool isVertical = ((fromTop < fromLeft && fromTop < fromRight) && (fromBottom < fromLeft && fromBottom < fromRight));
+                //errors out but fixes if an or statement is here
 
                 if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
                 {
                     playerCentre.Y -= fromTop;
                     playerVelocity.Y = 0;
                     //isPlayerGrounded = true;
+
+                    Console.WriteLine("1");
+
                     return true;
                 }
                 else if (fromBottom < fromLeft && fromBottom < fromRight && playerVelocity.Y < 0)
@@ -171,14 +180,20 @@ namespace MohawkGame2D
                     playerCentre.Y += fromBottom;
                     playerVelocity.Y = 0;
 
+                    Console.WriteLine("2");
+
                     return false;
                 }
                 else if (!isVertical)
                 {
+
+                    Console.WriteLine("3");
+
                     if (fromLeft < fromRight)
                         playerCentre.X -= fromLeft;
                     else
                         playerCentre.X += fromRight;
+
                     playerVelocity.X = 0;
 
                     return false;
@@ -193,6 +208,8 @@ namespace MohawkGame2D
                 playerCentre.Y = 420;
                 //currentHealth -= 1; idk if there will be health
                 playerVelocity = Vector2.Zero;
+
+                Console.WriteLine("4");
             }
 
             return false;

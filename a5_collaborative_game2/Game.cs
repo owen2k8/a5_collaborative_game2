@@ -16,7 +16,7 @@ namespace MohawkGame2D
         /// </summary>
         /// 
 
-        List<string> Platforms = new List<string>();
+        List<Platform> Platforms = new List<Platform>();
 
         Character player = new Character(
             new Vector2(200, 450), // Starting position
@@ -32,7 +32,7 @@ namespace MohawkGame2D
             return player;
         }
 
-        public List<string> GetPlatforms()
+        public List<Platform> GetPlatforms()
         {
             return Platforms;
         }
