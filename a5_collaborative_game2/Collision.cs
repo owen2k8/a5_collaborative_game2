@@ -22,8 +22,8 @@ namespace MohawkGame2D
             player.y_ground = position.Y;
 
             Draw.Rectangle(position, size);
-            Draw.Circle(top_left.X, top_left.Y, 5);
-            Draw.Circle(top_right.X, top_right.Y, 5);
+            //Draw.Circle(top_left.X, top_left.Y, 5);
+            //Draw.Circle(top_right.X, top_right.Y, 5);
         }
 
     }

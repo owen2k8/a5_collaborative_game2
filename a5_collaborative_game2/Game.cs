@@ -1,5 +1,6 @@
 ﻿// Include the namespaces (code libraries) you need below.
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 
 // The namespace your code is in.
@@ -15,8 +16,10 @@ namespace MohawkGame2D
         /// </summary>
         /// 
 
+        List<string> Platforms = new List<string>();
+
         Character player = new Character(
-            new Vector2(150, 200), // Starting position (normal pos 500, 450)
+            new Vector2(200, 450), // Starting position
             new Vector2(0, 0),      // starting velocity
             60,                     // height
             30,                     // width
@@ -27,6 +30,11 @@ namespace MohawkGame2D
         public Character GetPlayer()
         {
             return player;
+        }
+
+        public List<string> GetPlatforms()
+        {
+            return Platforms;
         }
 
         public void Setup()
@@ -42,41 +50,15 @@ namespace MohawkGame2D
         public void Update()
         {
             Window.ClearBackground(255, 255, 255);
-            
-            player.Update();
 
-            Level_1 platforms = new Level_1();
-            Collision[] hitboxes = new Collision[2];
+            player.Update(this);
 
-            platforms.Update();
-
+            Collision[] hitboxes = new Collision[1];
             for (int i = 0; i < hitboxes.Length; i++)
             {
-                
                 hitboxes[i] = new Collision();
-                hitboxes[i].position = platforms.platforms_1[i].position;
-                hitboxes[i].size = platforms.platforms_1[i].size;
-
-                hitboxes[i].top_left = platforms.platforms_1[i].top_left;
-                hitboxes[i].top_right = platforms.platforms_1[i].top_right;
-
-                for (int index = 0; i < player.x_ground_left.Length; index++)
-                {
-                    if (player.x_ground_left[index] == new Vector2(0, 0))
-                    {
-                        player.x_ground_left[index] = platforms.platforms_1[i].top_left;
-                        break;
-                    }
-                }
-
-                for (int index = 0; i < player.x_ground_right.Length; index++)
-                {
-                    if (player.x_ground_right[index] == new Vector2(0, 0))
-                    {
-                        player.x_ground_right[index] = platforms.platforms_1[i].top_right;
-                        break;
-                    }
-                }
+                hitboxes[i].position = new Vector2(200, 500);
+                hitboxes[i].size = new Vector2(400, 20);
 
                 hitboxes[i].Update(this);
             }

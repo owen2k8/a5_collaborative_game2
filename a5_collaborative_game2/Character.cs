@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Numerics;
 
 namespace MohawkGame2D
@@ -17,8 +18,14 @@ namespace MohawkGame2D
         public float jumpDelay = 0f;
 
 
+        public float fromTop = 0;
+        public float fromBottom = 0;
+        public float fromLeft = 0;
+        public float fromRight = 0;
+
         public float x_ground = 0;
         public float y_ground = 0;
+
 
 
         public Character(Vector2 g_playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
@@ -38,10 +45,10 @@ namespace MohawkGame2D
             verticalSpeed = baseSpeed;
         }
 
-        public void Update()
+        public void Update(Game game)
         {
             DrawCharacter();
-            Movement();
+            Movement(game);
             Console.WriteLine(playerVelocity);
         }
 
@@ -52,8 +59,9 @@ namespace MohawkGame2D
             Draw.Rectangle(playerCentre.X, playerCentre.Y, playerWidth, playerHeight);
         }
 
-        public void Movement()
+        public void Movement(Game game)
         {
+            List<string> Platforms = game.GetPlatforms();
             Vector2 direction = Vector2.Normalize(playerVelocity);
             float speed = playerVelocity.Length();
 
@@ -118,15 +126,80 @@ namespace MohawkGame2D
             playerCentre.Y -= playerVelocity.Y * Time.DeltaTime;
         }
 
-        public bool Collision()
+        public void Collision(List<Platforms> playerPlatforms) //public void Collision(List<Platforms> playerPlatforms, List<Platforms> attackPlatforms)
         {
-            if (playerCentre.Y >= y_ground - playerHeight)
+
+            isPlayerGrounded = false;
+
+            float playerLeft = playerCentre.X;
+            float playerRight = playerCentre.X + playerWidth;
+            float playerTop = playerCentre.Y;
+            float playerBottom = playerCentre.Y + playerHeight;
+
+            // Combine both lists if you like:
+            List<Platforms> allPlatforms = new List<Platforms>();
+            allPlatforms.AddRange(playerPlatforms);
+            //allPlatforms.AddRange(attackPlatforms);
+
+            foreach (Platforms platform in allPlatforms)
             {
-                return true;
+                float platLeft = platform.x;
+                float platRight = platform.x + platform.width;
+                float platTop = platform.y;
+                float platBottom = platform.y + platform.height;
+
+                bool overlap = playerRight > platLeft && playerLeft < platRight &&
+                               playerBottom > platTop && playerTop < platBottom;
+                if (!overlap) continue;
+
+                float fromTop = playerBottom - platTop;
+                float fromBottom = platBottom - playerTop;
+                float fromLeft = playerRight - platLeft;
+                float fromRight = platRight - playerLeft;
+                bool isVertical = (fromTop < fromLeft && fromTop < fromRight)
+                                  (fromBottom < fromLeft && fromBottom < fromRight);
+
+                if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
+                {
+                    y -= fromTop;
+                    playerVelocity.Y = 0;
+                    isPlayerGrounded = true;
+                }
+                else if (fromBottom < fromLeft && fromBottom < fromRight && playerVelocity.Y < 0)
+                {
+                    y += fromBottom;
+                    playerVelocity.Y = 0;
+                }
+                else if (!isVertical)
+                {
+                    if (fromLeft < fromRight)
+                        playerCentre.X -= fromLeft;
+                    else
+                        playerCentre.X += fromRight;
+                    playerVelocity.X = 0;
+                }
             }
 
 
-            return false;
+            // walls / player area
+            if (playerTop <= 300 && playerBottom >= 550 || playerRight >= 600 && playerLeft <= 200) //check if and/or statements are declared properly
+            {
+                playerCentre.X = 390;
+                playerCentre.Y = 420;
+                //currentHealth -= 1; idk if there will be health
+                playerVelocity = Vector2.Zero;
+            }
         }
+
+        //public bool Collision()
+        //{
+        //if (playerCentre.Y >= y_ground - playerHeight)
+        //{
+        //    return true;
+        // }
+
+
+        //return false;
+        // }
     }
 }
