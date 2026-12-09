@@ -16,15 +16,13 @@ namespace MohawkGame2D
         public bool isPlayerGrounded;
         public float baseJumpDelay = 0.5f;
         public float jumpDelay = 0f;
-
-
         public float fromTop = 0;
         public float fromBottom = 0;
         public float fromLeft = 0;
         public float fromRight = 0;
-
         public float x_ground = 0;
         public float y_ground = 0;
+        bool isStageClear = false;
 
 
 
@@ -49,6 +47,7 @@ namespace MohawkGame2D
         {
             DrawCharacter();
             Movement(game);
+            //Collision();
             //Console.WriteLine(playerVelocity);
         }
 
@@ -72,7 +71,7 @@ namespace MohawkGame2D
             // Initate jump
             if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision(Platforms) == true)
             {
-                //playerVelocity.X -= speed * 10;
+                playerVelocity.Y += speed * 0.65f;
                 isPlayerGrounded = false;
             }
             // Land on the surface
@@ -121,7 +120,6 @@ namespace MohawkGame2D
 
         public void Gravity()
         {
-            //Console.WriteLine(playerVelocity);
             // Apply gravity
             playerVelocity.Y -= gravity * Time.DeltaTime;
 
@@ -146,7 +144,8 @@ namespace MohawkGame2D
 
             foreach (Platform platform in allPlatforms)
             {
-                
+                Vector2 direction = Vector2.Normalize(playerVelocity);
+                float speed = playerVelocity.Length();
                 float platLeft = platform.position.X;
                 float platRight = platform.position.X + platform.size.X;
                 float platTop = platform.position.Y;
@@ -167,20 +166,25 @@ namespace MohawkGame2D
                 {
                     //playerCentre.Y -= fromTop;
                     //playerCentre.Y -= fromTop;
-                    playerVelocity.Y = 180;
+                    playerVelocity.Y = speed * 0.65f;
                     //isPlayerGrounded = true;
 
                     Console.WriteLine("1");
 
+                    Gravity();
+                    isPlayerGrounded = false;
                     return true;
+
                 }
                 else if (fromBottom < fromLeft && fromBottom < fromRight && playerVelocity.Y < 0)
                 {
                     //playerCentre.Y += fromBottom;
-                    playerVelocity.Y = 180;
+                    playerVelocity.Y += speed * 0.65f;
 
                     Console.WriteLine("2");
 
+                    Gravity();
+                    isPlayerGrounded = false;
                     return false;
                 }
                 else if (!isVertical)
@@ -193,23 +197,19 @@ namespace MohawkGame2D
                         Console.WriteLine("left");
                         //playerCentre.X -= fromLeft;
 
-                        playerVelocity.X = 360;
+                        playerVelocity.X = playerVelocity.X * Time.DeltaTime;
 
                         return true;
                     }
                     else
                     {
                         Console.WriteLine("right");
-                        //playerCentre.X += fromRight;
+                        //playerCentre.X += fromRight;  Made player teleport to left or right side upon touching platform
 
-                        playerVelocity.X = 360;
+                        playerVelocity.X = playerVelocity.X * Time.DeltaTime;
 
                         return true;
                     }
-
-                    playerVelocity.X = 0;
-
-                    return false;
                 }
             }
 
@@ -223,6 +223,10 @@ namespace MohawkGame2D
                 playerVelocity = Vector2.Zero;
 
                 Console.WriteLine("4");
+            }
+            else if (playerTop <= 200) 
+            {
+                isStageClear = true;
             }
 
             return false;
