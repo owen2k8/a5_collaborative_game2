@@ -110,6 +110,7 @@ namespace MohawkGame2D
             if (Input.IsKeyboardKeyDown(KeyboardKey.A) && playerCentre.X > 0 || Input.IsKeyboardKeyDown(KeyboardKey.Left) && playerCentre.X > 0)
             {
                 playerCentre.X -= playerVelocity.X * Time.DeltaTime;
+
             }
 
             // Right
@@ -123,6 +124,7 @@ namespace MohawkGame2D
         {
             //Console.WriteLine(playerVelocity);
             // Apply gravity
+            gravity = 500f;
             playerVelocity.Y -= gravity * Time.DeltaTime;
 
             // Update position
