@@ -15,25 +15,12 @@ namespace MohawkGame2D
         /// </summary>
         /// 
         public int currentLevel = 1;
-        Character player = new Character(
-            new Vector2(350, 1115), // Starting position
-            new Vector2(0, 0),      // starting velocity
-            60,                     // height
-            30,                     // width
-            true
-            );
-
-
-        public Character GetPlayer()
-        {
-            return player;
-        }
-
+        
         public void Setup()
         {
+            Character.Setup();
             Window.SetTitle("platformer game");
             Window.SetSize(700, 1200);
-            player.Setup();
         }
 
         /// <summary>
@@ -43,7 +30,7 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(255, 255, 255);
             
-            player.Update();
+            Character.Update();
             
             if (currentLevel == 1)
             {

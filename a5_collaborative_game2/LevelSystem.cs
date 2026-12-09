@@ -5,7 +5,7 @@ using System.Text;
 
 namespace MohawkGame2D
 {
-    public class Level_1
+        public class Level_1
     {
         public bool isLevelComplete1 = false;
         public Platform[] platforms_1 = new Platform[14];
