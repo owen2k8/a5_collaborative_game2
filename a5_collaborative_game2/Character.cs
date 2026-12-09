@@ -189,11 +189,23 @@ namespace MohawkGame2D
                     Console.WriteLine("3");
 
                     if (fromLeft < fromRight)
+                    {
                         Console.WriteLine("left");
                         playerCentre.X -= fromLeft;
+
+                        playerVelocity.X = 0;
+
+                        return true;
+                    }
                     else
+                    {
                         Console.WriteLine("right");
-                    playerCentre.X += fromRight;
+                        playerCentre.X += fromRight;
+
+                        playerVelocity.X = 0;
+
+                        return true;
+                    }
 
                     playerVelocity.X = 0;
 
