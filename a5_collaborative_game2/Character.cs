@@ -12,11 +12,12 @@ namespace MohawkGame2D
         public float baseSpeed = 50;
         public int playerHeight;
         public int playerWidth;
+        public int playerBottom;
         public bool isPlayerGrounded;
         public float baseJumpDelay = 0.5f;
         public float jumpDelay = 0f;
 
-        public Character(Vector2 playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
+        public Character(Vector2 g_playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
         {
             this. playerCentre = g_playerCentre;
             this. playerVelocity = new Vector2();
