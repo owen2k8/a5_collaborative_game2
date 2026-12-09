@@ -126,7 +126,7 @@ namespace MohawkGame2D
             playerCentre.Y -= playerVelocity.Y * Time.DeltaTime;
         }
 
-        public void Collision(List<Platforms> playerPlatforms) //public void Collision(List<Platforms> playerPlatforms, List<Platforms> attackPlatforms)
+        public bool Collision(List<Platform> playerPlatforms) //public void Collision(List<Platforms> playerPlatforms, List<Platforms> attackPlatforms)
         {
 
             isPlayerGrounded = false;
@@ -137,16 +137,16 @@ namespace MohawkGame2D
             float playerBottom = playerCentre.Y + playerHeight;
 
             // Combine both lists if you like:
-            List<Platforms> allPlatforms = new List<Platforms>();
+            List<Platform> allPlatforms = new List<Platform>();
             allPlatforms.AddRange(playerPlatforms);
             //allPlatforms.AddRange(attackPlatforms);
 
-            foreach (Platforms platform in allPlatforms)
+            foreach (Platform platform in allPlatforms)
             {
-                float platLeft = platform.x;
-                float platRight = platform.x + platform.width;
-                float platTop = platform.y;
-                float platBottom = platform.y + platform.height;
+                float platLeft = platform.position.X;
+                float platRight = platform.position.X + platform.size.X;
+                float platTop = platform.position.Y;
+                float platBottom = platform.position.Y + platform.size.Y;
 
                 bool overlap = playerRight > platLeft && playerLeft < platRight &&
                                playerBottom > platTop && playerTop < platBottom;
@@ -156,19 +156,22 @@ namespace MohawkGame2D
                 float fromBottom = platBottom - playerTop;
                 float fromLeft = playerRight - platLeft;
                 float fromRight = platRight - playerLeft;
-                bool isVertical = (fromTop < fromLeft && fromTop < fromRight)
+                bool isVertical = (fromTop < fromLeft && fromTop < fromRight) //errors out but fixes if an or statement is here
                                   (fromBottom < fromLeft && fromBottom < fromRight);
 
                 if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
                 {
-                    y -= fromTop;
+                    playerCentre.Y -= fromTop;
                     playerVelocity.Y = 0;
-                    isPlayerGrounded = true;
+                    //isPlayerGrounded = true;
+                    return true;
                 }
                 else if (fromBottom < fromLeft && fromBottom < fromRight && playerVelocity.Y < 0)
                 {
-                    y += fromBottom;
+                    playerCentre.Y += fromBottom;
                     playerVelocity.Y = 0;
+
+                    return false;
                 }
                 else if (!isVertical)
                 {
@@ -177,6 +180,8 @@ namespace MohawkGame2D
                     else
                         playerCentre.X += fromRight;
                     playerVelocity.X = 0;
+
+                    return false;
                 }
             }
 
@@ -189,6 +194,8 @@ namespace MohawkGame2D
                 //currentHealth -= 1; idk if there will be health
                 playerVelocity = Vector2.Zero;
             }
+
+            return false;
         }
 
         //public bool Collision()
