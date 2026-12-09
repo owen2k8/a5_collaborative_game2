@@ -47,6 +47,10 @@ namespace MohawkGame2D
         /// <summary>
         ///     Update runs every frame.
         /// </summary>
+        /// 
+
+        //Platforms.Add(hitboxes[i]);
+
         public void Update()
         {
             Window.ClearBackground(255, 255, 255);
@@ -64,7 +68,7 @@ namespace MohawkGame2D
                 hitboxes[i].position = platforms.platforms_1[i].position;
                 hitboxes[i].size = platforms.platforms_1[i].size;
 
-                //Platforms.Add(hitboxes[i]);
+                
 
                 hitboxes[i].Update(this);
             }
