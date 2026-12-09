@@ -14,9 +14,9 @@ namespace MohawkGame2D
         ///     Setup runs once before the game loop begins.
         /// </summary>
         /// 
-
+        public int currentLevel = 1;
         Character player = new Character(
-            new Vector2(200, 450), // Starting position
+            new Vector2(350, 1115), // Starting position
             new Vector2(0, 0),      // starting velocity
             60,                     // height
             30,                     // width
@@ -32,7 +32,7 @@ namespace MohawkGame2D
         public void Setup()
         {
             Window.SetTitle("platformer game");
-            Window.SetSize(720, 1280);
+            Window.SetSize(700, 1200);
             player.Setup();
         }
 
@@ -44,19 +44,64 @@ namespace MohawkGame2D
             Window.ClearBackground(255, 255, 255);
             
             player.Update();
-
-            Level_1 platforms = new Level_1();
-            Collision[] hitboxes = new Collision[14];
-
-            platforms.Update();
-
-            for (int i = 0; i < hitboxes.Length; i++)
+            
+            if (currentLevel == 1)
             {
-                hitboxes[i] = new Collision();
-                hitboxes[i].position = new Vector2(200, 500);
-                hitboxes[i].size = new Vector2(400,20);
+                Level_1 platforms = new Level_1();
+                Collision[] hitboxes = new Collision[14];
 
-                hitboxes[i].Update(this);
+
+                platforms.Update();
+
+                for (int i = 0; i < hitboxes.Length; i++)
+                {
+                    hitboxes[i] = new Collision();
+                    hitboxes[i].position = platforms.platforms_1[i].position;
+                    hitboxes[i].size = platforms.platforms_1[i].size;
+
+                    hitboxes[i].Update(this);
+                }
+                // check if player position and "Level_Clear" class vectors intersect
+                    // if yes, increase currentLevel variable by 1
+                    // then clear platforms
+            }
+
+            if (currentLevel == 2)
+            {
+                Level_2 platforms = new Level_2();
+                Collision[] hitboxes = new Collision[13];
+
+
+                platforms.Update();
+
+                for (int i = 0; i < hitboxes.Length; i++)
+                {
+                    hitboxes[i] = new Collision();
+                    hitboxes[i].position = platforms.platforms_1[i].position;
+                    hitboxes[i].size = platforms.platforms_1[i].size;
+
+                    hitboxes[i].Update(this);
+                }
+                // Erase platforms
+            }
+
+            if (currentLevel == 3)
+            {
+                Level_3 platforms = new Level_3();
+                Collision[] hitboxes = new Collision[9];
+
+
+                platforms.Update();
+
+                for (int i = 0; i < hitboxes.Length; i++)
+                {
+                    hitboxes[i] = new Collision();
+                    hitboxes[i].position = platforms.platforms_1[i].position;
+                    hitboxes[i].size = platforms.platforms_1[i].size;
+
+                    hitboxes[i].Update(this);
+                }
+                // Erase platforms
             }
         }
     }
