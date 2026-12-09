@@ -165,9 +165,9 @@ namespace MohawkGame2D
 
                 if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
                 {
-                    playerCentre.Y -= fromTop;
-                    playerCentre.Y -= fromTop;
-                    playerVelocity.Y = 0;
+                    //playerCentre.Y -= fromTop;
+                    //playerCentre.Y -= fromTop;
+                    playerVelocity.Y = 180;
                     //isPlayerGrounded = true;
 
                     Console.WriteLine("1");
@@ -176,8 +176,8 @@ namespace MohawkGame2D
                 }
                 else if (fromBottom < fromLeft && fromBottom < fromRight && playerVelocity.Y < 0)
                 {
-                    playerCentre.Y += fromBottom;
-                    playerVelocity.Y = 0;
+                    //playerCentre.Y += fromBottom;
+                    playerVelocity.Y = 180;
 
                     Console.WriteLine("2");
 
@@ -191,18 +191,18 @@ namespace MohawkGame2D
                     if (fromLeft < fromRight)
                     {
                         Console.WriteLine("left");
-                        playerCentre.X -= fromLeft;
+                        //playerCentre.X -= fromLeft;
 
-                        playerVelocity.X = 0;
+                        playerVelocity.X = 360;
 
                         return true;
                     }
                     else
                     {
                         Console.WriteLine("right");
-                        playerCentre.X += fromRight;
+                        //playerCentre.X += fromRight;
 
-                        playerVelocity.X = 0;
+                        playerVelocity.X = 360;
 
                         return true;
                     }
