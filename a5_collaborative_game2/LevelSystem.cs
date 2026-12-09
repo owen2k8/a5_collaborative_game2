@@ -14,7 +14,9 @@ namespace MohawkGame2D
         {
             for (int i = 0; i < platforms_1.Length; i++)
             {
-                
+
+                platforms_1[i] = new Platform();
+
                 // Base platform
                 if (i == 0)
                 {

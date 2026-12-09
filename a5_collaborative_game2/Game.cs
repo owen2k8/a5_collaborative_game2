@@ -64,11 +64,11 @@ namespace MohawkGame2D
 
             for (int i = 0; i < hitboxes.Length; i++)
             {
+
                 hitboxes[i] = new Collision();
                 hitboxes[i].position = platforms.platforms_1[i].position;
                 hitboxes[i].size = platforms.platforms_1[i].size;
 
-                
 
                 hitboxes[i].Update(this);
             }
