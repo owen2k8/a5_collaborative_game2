@@ -8,7 +8,7 @@ namespace MohawkGame2D
 
     public class Level_1
     {
-        public Platform[] platforms_1 = new Platform[2];
+        public Platform[] platforms_1 = new Platform[14];
 
         public void Visualize()
         {

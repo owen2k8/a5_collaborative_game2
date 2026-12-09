@@ -53,14 +53,16 @@ namespace MohawkGame2D
 
             player.Update(this);
 
-            Platform[] platforms = new Platform[1];
-            Collision[] hitboxes = new Collision[1];
+            Level_1 platforms = new Level_1();
+            Collision[] hitboxes = new Collision[14];
 
-            for (int i = 0; i < platforms.Length; i++)
+            platforms.Update();
+
+            for (int i = 0; i < hitboxes.Length; i++)
             {
                 hitboxes[i] = new Collision();
-                hitboxes[i].position = platforms[i].position;
-                hitboxes[i].size = platforms[i].size;
+                hitboxes[i].position = platforms.platforms_1[i].position;
+                hitboxes[i].size = platforms.platforms_1[i].size;
 
                 //Platforms.Add(hitboxes[i]);
 
