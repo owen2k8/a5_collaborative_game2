@@ -17,6 +17,9 @@ namespace MohawkGame2D
         public float baseJumpDelay = 0.5f;
         public float jumpDelay = 0f;
 
+        public float y_ground = 0;
+        public float x_ground = 0;
+
         public Character(Vector2 g_playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
         {
             this. playerCentre = g_playerCentre;
@@ -58,7 +61,7 @@ namespace MohawkGame2D
             // Initate jump
             if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision() == true || Input.IsKeyboardKeyPressed(KeyboardKey.Space) && isPlayerGrounded == true && Collision() == true || Input.IsKeyboardKeyPressed(KeyboardKey.Up) && isPlayerGrounded == true && Collision() == true)
             {
-                //playerVelocity.X -= speed * 10;
+                playerVelocity.Y += speed * 0.75f;
                 isPlayerGrounded = false;
             }
             // Land on the surface

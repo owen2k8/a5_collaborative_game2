@@ -24,6 +24,7 @@ namespace MohawkGame2D
             player.x_ground = position.X;
             player.y_ground = position.Y;
 
+            Draw.SetFillColor(Color.Black);
             Draw.Rectangle(position, size);
         }
 
