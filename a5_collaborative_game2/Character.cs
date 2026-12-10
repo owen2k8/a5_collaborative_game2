@@ -56,6 +56,10 @@ namespace MohawkGame2D
             // Draw Character
             Draw.SetFillColor(Color.Green);
             Draw.Rectangle(playerCentre.X, playerCentre.Y, playerWidth, playerHeight);
+
+            Draw.SetFillColor(Color.Red);
+            Draw.Circle(playerCentre.X, playerCentre.Y, 5);
+
         }
 
         public void Movement(Game game)
