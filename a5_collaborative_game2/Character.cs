@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Numerics;
 
 namespace MohawkGame2D
@@ -15,16 +16,20 @@ namespace MohawkGame2D
         public bool isPlayerGrounded;
         public float baseJumpDelay = 0.5f;
         public float jumpDelay = 0f;
-
-
+        public float fromTop = 0;
+        public float fromBottom = 0;
+        public float fromLeft = 0;
+        public float fromRight = 0;
         public float x_ground = 0;
         public float y_ground = 0;
+        bool isStageClear = false;
+
 
 
         public Character(Vector2 g_playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
         {
-            this. playerCentre = g_playerCentre;
-            this. playerVelocity = new Vector2();
+            this.playerCentre = g_playerCentre;
+            this.playerVelocity = new Vector2();
             this.playerHeight = playerHeight;
             this.playerWidth = playerWidth;
             this.isPlayerGrounded = isPlayerGrounded;
@@ -34,15 +39,16 @@ namespace MohawkGame2D
         {
             //playerCentre.X = Window.Width / 2;
             //playerCentre.Y = 1020;
-            playerVelocity = new Vector2(360,180);
+            playerVelocity = new Vector2(360, 180);
             verticalSpeed = baseSpeed;
         }
 
-        public void Update()
+        public void Update(Game game)
         {
             DrawCharacter();
-            Movement();
-            Console.WriteLine(playerVelocity);
+            Movement(game);
+            //Collision();
+            //Console.WriteLine(playerVelocity);
         }
 
         public void DrawCharacter()
@@ -50,25 +56,30 @@ namespace MohawkGame2D
             // Draw Character
             Draw.SetFillColor(Color.Green);
             Draw.Rectangle(playerCentre.X, playerCentre.Y, playerWidth, playerHeight);
+
+            Draw.SetFillColor(Color.Red);
+            Draw.Circle(playerCentre.X, playerCentre.Y, 5);
+
         }
 
-        public void Movement()
+        public void Movement(Game game)
         {
+            List<Platform> Platforms = game.GetPlatforms();
             Vector2 direction = Vector2.Normalize(playerVelocity);
             float speed = playerVelocity.Length();
 
             // Jump
             // Gave players multiple options based on how they like their control scheme. Could add button mapping but that sounds like a lot of work :/
 
-            
+
             // Initate jump
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision() == true)
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision(Platforms) == true)
             {
-                //playerVelocity.X -= speed * 10;
+                playerVelocity.Y += speed * 0.65f;
                 isPlayerGrounded = false;
             }
             // Land on the surface
-            if (isPlayerGrounded == false && Collision() == true && jumpDelay >= baseJumpDelay)
+            if (isPlayerGrounded == false && Collision(Platforms) == true && jumpDelay >= baseJumpDelay)
             {
                 isPlayerGrounded = true;
                 jumpDelay = 0;
@@ -81,24 +92,28 @@ namespace MohawkGame2D
                 jumpDelay += Time.DeltaTime;
                 Gravity();
             }
-            if (isPlayerGrounded == true && jumpDelay >= baseJumpDelay)
-            {
-                playerCentre.Y = 1030;
-                playerVelocity.Y = 180;
-            }
+
+
+            //if (isPlayerGrounded == true && jumpDelay >= baseJumpDelay)
+            //{
+                //playerCentre.Y = 1030;
+                //playerVelocity.Y = 180;
+            //}
+
             //if (isPlayerGrounded == false && Input.IsKeyboardKeyDown(KeyboardKey.W) == false) // && Colliding with Ground
             //{
             //    playerCentre.Y -= gravity * Time.DeltaTime;
             //    yplayerCentre.Y -= direction.Y * speed * Time.DeltaTime;
             //}
-                // if player isn't grounded, max height is achieved AND speed doesn't equal 0 
-                    // lower player jump height and speed until value is 0 or player is grounded
+            // if player isn't grounded, max height is achieved AND speed doesn't equal 0 
+            // lower player jump height and speed until value is 0 or player is grounded
 
             // Left
 
             if (Input.IsKeyboardKeyDown(KeyboardKey.A) && playerCentre.X > 0 || Input.IsKeyboardKeyDown(KeyboardKey.Left) && playerCentre.X > 0)
             {
                 playerCentre.X -= playerVelocity.X * Time.DeltaTime;
+
             }
 
             // Right
@@ -110,23 +125,128 @@ namespace MohawkGame2D
 
         public void Gravity()
         {
-            //Console.WriteLine(playerVelocity);
             // Apply gravity
+            gravity = 500f;
             playerVelocity.Y -= gravity * Time.DeltaTime;
 
             // Update position
             playerCentre.Y -= playerVelocity.Y * Time.DeltaTime;
         }
 
-        public bool Collision()
+        public bool Collision(List<Platform> playerPlatforms) //public void Collision(List<Platforms> playerPlatforms, List<Platforms> attackPlatforms)
         {
-            if (playerCentre.Y >= y_ground - playerHeight)
+
+            isPlayerGrounded = false;
+
+            float playerLeft = playerCentre.X;
+            float playerRight = playerCentre.X + playerWidth;
+            float playerTop = playerCentre.Y;
+            float playerBottom = playerCentre.Y + playerHeight;
+
+            // Combine both lists if you like:
+            List<Platform> allPlatforms = new List<Platform>();
+            allPlatforms.AddRange(playerPlatforms);
+            //allPlatforms.AddRange(attackPlatforms);
+
+            foreach (Platform platform in allPlatforms)
             {
-                return true;
+                Vector2 direction = Vector2.Normalize(playerVelocity);
+                float speed = playerVelocity.Length();
+                float platLeft = platform.position.X;
+                float platRight = platform.position.X + platform.size.X;
+                float platTop = platform.position.Y;
+                float platBottom = platform.position.Y + platform.size.Y;
+
+                bool overlap = playerRight > platLeft && playerLeft < platRight &&
+                               playerBottom > platTop && playerTop < platBottom;
+                if (!overlap) continue;
+
+                float fromTop = playerBottom - platTop;
+                float fromBottom = platBottom - playerTop;
+                float fromLeft = playerRight - platLeft;
+                float fromRight = platRight - playerLeft;
+                bool isVertical = ((fromTop < fromLeft && fromTop < fromRight) && (fromBottom < fromLeft && fromBottom < fromRight));
+                //errors out but fixes if an or statement is here
+
+                if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
+                {
+                    //playerCentre.Y -= fromTop;
+                    //playerCentre.Y -= fromTop;
+                    playerVelocity.Y = speed * 0.65f;
+                    //isPlayerGrounded = true;
+
+                    Console.WriteLine("1");
+
+                    Gravity();
+                    isPlayerGrounded = false;
+                    return true;
+
+                }
+                else if (fromBottom < fromLeft && fromBottom < fromRight && playerVelocity.Y < 0)
+                {
+                    //playerCentre.Y += fromBottom;
+                    playerVelocity.Y += speed * 0.65f;
+
+                    Console.WriteLine("2");
+
+                    Gravity();
+                    isPlayerGrounded = false;
+                    return false;
+                }
+                else if (!isVertical)
+                {
+
+                    Console.WriteLine("3");
+
+                    if (fromLeft < fromRight)
+                    {
+                        Console.WriteLine("left");
+                        //playerCentre.X -= fromLeft;
+
+                        playerVelocity.X = playerVelocity.X * Time.DeltaTime;
+
+                        return true;
+                    }
+                    else
+                    {
+                        Console.WriteLine("right");
+                        //playerCentre.X += fromRight;  Made player teleport to left or right side upon touching platform
+
+                        playerVelocity.X = playerVelocity.X * Time.DeltaTime;
+
+                        return true;
+                    }
+                }
             }
-                
+
+
+            // walls / player area
+            if (playerTop <= 300 && playerBottom >= 550 || playerRight >= 600 && playerLeft <= 200) //check if and/or statements are declared properly
+            {
+                playerCentre.X = 390;
+                playerCentre.Y = 420;
+                //currentHealth -= 1; idk if there will be health
+                playerVelocity = Vector2.Zero;
+
+                Console.WriteLine("4");
+            }
+            else if (playerTop <= 200) 
+            {
+                isStageClear = true;
+            }
 
             return false;
         }
+
+        //public bool Collision()
+        //{
+        //if (playerCentre.Y >= y_ground - playerHeight)
+        //{
+        //    return true;
+        // }
+
+
+        //return false;
+        // }
     }
 }

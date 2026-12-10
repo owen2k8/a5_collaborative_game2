@@ -1,5 +1,6 @@
 ﻿// Include the namespaces (code libraries) you need below.
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 
 // The namespace your code is in.
@@ -15,6 +16,8 @@ namespace MohawkGame2D
         /// </summary>
         /// 
 
+        List<Platform> Platforms = new List<Platform>();
+
         Character player = new Character(
             new Vector2(200, 450), // Starting position
             new Vector2(0, 0),      // starting velocity
@@ -29,6 +32,11 @@ namespace MohawkGame2D
             return player;
         }
 
+        public List<Platform> GetPlatforms()
+        {
+            return Platforms;
+        }
+
         public void Setup()
         {
             Window.SetTitle("platformer game");
@@ -39,20 +47,31 @@ namespace MohawkGame2D
         /// <summary>
         ///     Update runs every frame.
         /// </summary>
+        /// 
+
+        //Platforms.Add(hitboxes[i]);
+
         public void Update()
         {
             Window.ClearBackground(255, 255, 255);
-            
-            player.Update();
 
-            Collision[] hitboxes = new Collision[1];
-            for (int i = 0; i < hitboxes.Length; i++)
+            player.Update(this);
+
+            Level_1 level_platforms_1 = new Level_1();
+            Platform[] hitboxes = new Platform[14];
+
+            level_platforms_1.Update();
+
+            for (int i = 0; i < level_platforms_1.platforms_1.Length; i++)
             {
-                hitboxes[i] = new Collision();
-                hitboxes[i].position = new Vector2(200, 500);
-                hitboxes[i].size = new Vector2(400,20);
+                
+                hitboxes[i] = new Platform();
+                hitboxes[i].position = level_platforms_1.platforms_1[i].position;
+                hitboxes[i].size = level_platforms_1.platforms_1[i].size;
 
-                hitboxes[i].Update(this);
+                Platforms.Add(hitboxes[i]);
+
+                hitboxes[i].Update();
             }
         }
     }
