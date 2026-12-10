@@ -107,24 +107,6 @@ namespace MohawkGame2D
                     platforms_1[i].position = new Vector2(200, 125);
                     platforms_1[i].size = new Vector2(50, 25);
                 }
-
-                //platforms_1[i].Update();
-
-                //  platforms_1[i] = new Platform();
-
-                //if (i == 0)
-                //{
-                //    platforms_1[i].position = new Vector2(100, 700);
-                //     platforms_1[i].size = new Vector2(100, 100);
-                // }
-                // else if (i == 1)
-                // {
-                //    platforms_1[i].position = new Vector2(100, 500);
-                //     platforms_1[i].size = new Vector2(100, 100);
-                //}
-
-                //platforms_1[i].top_left = platforms_1[i].position;
-                //platforms_1[i].top_right = new Vector2((platforms_1[i].position.X + platforms_1[i].size.X), platforms_1[i].position.Y);
             }
 
 
@@ -136,6 +118,202 @@ namespace MohawkGame2D
         }
 
     }
+
+
+    public class Level_2
+    {
+        public Platform[] platforms_2 = new Platform[13];
+
+        public void Visualize()
+        {
+            for (int i = 0; i < platforms_2.Length; i++)
+            {
+
+                platforms_2[i] = new Platform();
+
+                // Base platform
+                if (i == 0)
+                {
+                    platforms_2[i].position = new Vector2(1175, 25);
+                    platforms_2[i].size = new Vector2(1200, 25);
+                }
+                // Platform 1
+                else if (i == 1)
+                {
+                    platforms_2[i].position = new Vector2(550, 1025);
+                    platforms_2[i].size = new Vector2(100, 25);
+                }
+                // Platform 2
+                else if (i == 2)
+                {
+                    platforms_2[i].position = new Vector2(200, 1000);
+                    platforms_2[i].size = new Vector2(100, 25);
+                }
+                // Platform  3
+                else if (i == 3)
+                {
+                    platforms_2[i].position = new Vector2(500, 850);
+                    platforms_2[i].size = new Vector2(100, 25);
+                }
+                // Platform 4
+                else if (i == 4)
+                {
+                    platforms_2[i].position = new Vector2(50, 800);
+                    platforms_2[i].size = new Vector2(50, 25);
+                }
+                // Platform 5
+                else if (i == 5)
+                {
+                    platforms_2[i].position = new Vector2(250, 775);
+                    platforms_2[i].size = new Vector2(50, 25);
+                }
+                // Platform 6
+                else if (i == 6)
+                {
+                    platforms_2[i].position = new Vector2(350, 675);
+                    platforms_2[i].size = new Vector2(50, 25);
+                }
+                // Platform 7
+                else if (i == 7)
+                {
+                    platforms_2[i].position = new Vector2(150, 575);
+                    platforms_2[i].size = new Vector2(100, 25);
+                }
+                // Platform 8
+                else if (i == 8)
+                {
+                    platforms_2[i].position = new Vector2(600, 575);
+                    platforms_2[i].size = new Vector2(100, 25);
+                }
+                // Platform 9
+                else if (i == 9)
+                {
+                    platforms_2[i].position = new Vector2(375, 475);
+                    platforms_2[i].size = new Vector2(50, 25);
+                }
+                // Platform 10
+                else if (i == 10)
+                {
+                    platforms_2[i].position = new Vector2(100, 375);
+                    platforms_2[i].size = new Vector2(50, 25);
+                }
+                // Platform 11
+                else if (i == 11)
+                {
+                    platforms_2[i].position = new Vector2(550, 325);
+                    platforms_2[i].size = new Vector2(50, 25);
+                }
+                // Platform 12
+                else if (i == 12)
+                {
+                    platforms_2[i].position = new Vector2(325, 225);
+                    platforms_2[i].size = new Vector2(50, 25);
+                }
+                // Platform 13
+                else if (i == 13)
+                {
+                    platforms_2[i].position = new Vector2(350, 175);
+                    platforms_2[i].size = new Vector2(50, 25);
+                }
+            }
+
+
+        }
+
+        public void Update()
+        {
+            Visualize();
+        }
+
+    }
+
+
+
+    public class Level_3
+    {
+        public Platform[] platforms_3 = new Platform[9];
+
+        public void Visualize()
+        {
+            for (int i = 0; i < platforms_3.Length; i++)
+            {
+
+                platforms_3[i] = new Platform();
+
+                // Base platform
+                // Base platform
+                if (i == 0)
+                {
+                    platforms_3[i].position = new Vector2(1175, 25);
+                    platforms_3[i].size = new Vector2(1200, 25);
+                }
+
+                // Platform 1
+                else if (i == 1)
+                {
+                    platforms_3[i].position = new Vector2(50, 1025);
+                    platforms_3[i].size = new Vector2(50, 25);
+                }
+                // Platform 2
+                else if (i == 2)
+                {
+                    platforms_3[i].position = new Vector2(300, 950);
+                    platforms_3[i].size = new Vector2(100, 25);
+                }
+                // Platform 3
+                else if (i == 3)
+                {
+                    platforms_3[i].position = new Vector2(100, 775);
+                    platforms_3[i].size = new Vector2(50, 25);
+                }
+                // Platform  4
+                else if (i == 4)
+                {
+                    platforms_3[i].position = new Vector2(450, 775);
+                    platforms_3[i].size = new Vector2(50, 25);
+                }
+                // Platform 5
+                else if (i == 5)
+                {
+                    platforms_3[i].position = new Vector2(250, 525);
+                    platforms_3[i].size = new Vector2(50, 25);
+                }
+                // Platform 6
+                else if (i == 6)
+                {
+                    platforms_3[i].position = new Vector2(550, 375);
+                    platforms_3[i].size = new Vector2(50, 25);
+                }
+                // Platform 7
+                else if (i == 7)
+                {
+                    platforms_3[i].position = new Vector2(250, 350);
+                    platforms_3[i].size = new Vector2(50, 25);
+                }
+                // Platform 8
+                else if (i == 8)
+                {
+                    platforms_3[i].position = new Vector2(100, 200);
+                    platforms_3[i].size = new Vector2(50, 25);
+                }
+                // Platform 9
+                else if (i == 9)
+                {
+                    platforms_3[i].position = new Vector2(350, 125);
+                    platforms_3[i].size = new Vector2(50, 25);
+                }
+            }
+
+
+        }
+
+        public void Update()
+        {
+            Visualize();
+        }
+
+    }
+
 
     public class Platform
     {

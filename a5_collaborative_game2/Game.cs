@@ -17,6 +17,7 @@ namespace MohawkGame2D
         /// 
 
         List<Platform> Platforms = new List<Platform>();
+        int current_level = 3;
 
         Character player = new Character(
             new Vector2(200, 450), // Starting position
@@ -57,21 +58,68 @@ namespace MohawkGame2D
 
             player.Update(this);
 
-            Level_1 level_platforms_1 = new Level_1();
-            Platform[] hitboxes = new Platform[14];
-
-            level_platforms_1.Update();
-
-            for (int i = 0; i < level_platforms_1.platforms_1.Length; i++)
+            if (current_level == 1)
             {
-                
-                hitboxes[i] = new Platform();
-                hitboxes[i].position = level_platforms_1.platforms_1[i].position;
-                hitboxes[i].size = level_platforms_1.platforms_1[i].size;
 
-                Platforms.Add(hitboxes[i]);
+                Level_1 level_platforms_1 = new Level_1();
+                Platform[] hitboxes = new Platform[14];
 
-                hitboxes[i].Update();
+                level_platforms_1.Update();
+
+                for (int i = 0; i < level_platforms_1.platforms_1.Length; i++)
+                {
+
+                    hitboxes[i] = new Platform();
+                    hitboxes[i].position = level_platforms_1.platforms_1[i].position;
+                    hitboxes[i].size = level_platforms_1.platforms_1[i].size;
+
+                    Platforms.Add(hitboxes[i]);
+
+                    hitboxes[i].Update();
+                }
+
+            }
+            else if (current_level == 2)
+            {
+
+                Level_2 level_platforms_2 = new Level_2();
+                Platform[] hitboxes = new Platform[13];
+
+                level_platforms_2.Update();
+
+                for (int i = 0; i < level_platforms_2.platforms_2.Length; i++)
+                {
+
+                    hitboxes[i] = new Platform();
+                    hitboxes[i].position = level_platforms_2.platforms_2[i].position;
+                    hitboxes[i].size = level_platforms_2.platforms_2[i].size;
+
+                    Platforms.Add(hitboxes[i]);
+
+                    hitboxes[i].Update();
+                }
+
+            }
+            else if (current_level == 3)
+            {
+
+                Level_3 level_platforms_3 = new Level_3();
+                Platform[] hitboxes = new Platform[9];
+
+                level_platforms_3.Update();
+
+                for (int i = 0; i < level_platforms_3.platforms_3.Length; i++)
+                {
+
+                    hitboxes[i] = new Platform();
+                    hitboxes[i].position = level_platforms_3.platforms_3[i].position;
+                    hitboxes[i].size = level_platforms_3.platforms_3[i].size;
+
+                    Platforms.Add(hitboxes[i]);
+
+                    hitboxes[i].Update();
+                }
+
             }
         }
     }
