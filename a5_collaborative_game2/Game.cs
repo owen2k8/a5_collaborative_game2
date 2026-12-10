@@ -24,7 +24,9 @@ namespace MohawkGame2D
         /// </summary>
         public void Update()
         {
-
+            Texture2D image = Graphics.LoadTexture("../../../../assets/graphics/A5 sprite.png");
+            Vector2 position = new Vector2(0,0);
+            Graphics.Draw(image, position);
         }
     }
 
