@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Runtime.InteropServices;
 
 namespace MohawkGame2D
 {
@@ -14,6 +15,8 @@ namespace MohawkGame2D
         public int playerHeight;
         public int playerWidth;
         public bool isPlayerGrounded;
+        public bool isPlayerFalling; //isPlayerGrounded is kinda inaccurate
+        public bool jumpInitiated;
         public float baseJumpDelay = 0.5f;
         public float jumpDelay = 0f;
         public float fromTop = 0;
@@ -47,6 +50,9 @@ namespace MohawkGame2D
         {
             DrawCharacter();
             Movement(game);
+
+            game.Platforms.Clear();
+
             //Collision();
             //Console.WriteLine(playerVelocity);
         }
@@ -74,6 +80,8 @@ namespace MohawkGame2D
             // Initate jump
             if (Input.IsKeyboardKeyPressed(KeyboardKey.W) && isPlayerGrounded == true && Collision(Platforms) == true)
             {
+                jumpInitiated = true;
+                playerVelocity = new Vector2(360, 180);
                 playerVelocity.Y += speed * 0.65f;
                 isPlayerGrounded = false;
             }
@@ -113,12 +121,23 @@ namespace MohawkGame2D
             {
                 playerCentre.X -= playerVelocity.X * Time.DeltaTime;
 
+                if (isPlayerFalling == false && jumpInitiated == false)
+                {
+                    GetPlayerGrounded(Platforms);
+                }
+
             }
 
             // Right
             if (Input.IsKeyboardKeyDown(KeyboardKey.D) && playerCentre.X < 720 - playerWidth || Input.IsKeyboardKeyDown(KeyboardKey.Right) && playerCentre.X < 1280 + playerWidth)
             {
                 playerCentre.X += playerVelocity.X * Time.DeltaTime;
+
+                if (isPlayerFalling == false && jumpInitiated == false)
+                {
+                    GetPlayerGrounded(Platforms);
+                }
+
             }
         }
 
@@ -130,6 +149,52 @@ namespace MohawkGame2D
 
             // Update position
             playerCentre.Y -= playerVelocity.Y * Time.DeltaTime;
+        }
+
+        public bool GetPlayerGrounded(List<Platform> playerPlatforms)
+        {
+
+            Vector2 direction = Vector2.Normalize(playerVelocity);
+            float speed = playerVelocity.Length();
+            float playerLeft = playerCentre.X;
+            float playerRight = playerCentre.X + playerWidth;
+            float playerTop = playerCentre.Y;
+            float playerBottom = playerCentre.Y + playerHeight;
+
+            List<Platform> allPlatforms = new List<Platform>();
+            allPlatforms.AddRange(playerPlatforms);
+
+            int platform_amount = allPlatforms.Count;
+            int false_platforms = 0;
+
+            foreach (Platform platform in allPlatforms)
+            {
+
+                float platLeft = platform.position.X;
+                float platRight = platform.position.X + platform.size.X;
+                float platTop = platform.position.Y;
+                float platBottom = platform.position.Y + platform.size.Y;
+
+                bool overlap = playerRight > platLeft && playerLeft < platRight &&
+                               playerBottom > platTop && playerBottom < platBottom;
+
+                if (!overlap)
+                {
+                    false_platforms++;
+                }
+            }
+
+            if (false_platforms == platform_amount)
+            {
+                playerVelocity.Y -= speed * 0.65f;
+                isPlayerFalling = true;
+                false_platforms = 0;
+                isPlayerGrounded = false;
+                Console.WriteLine("not on any platforms");
+                return false;
+            }
+
+            return false;
         }
 
         public bool Collision(List<Platform> playerPlatforms) //public void Collision(List<Platforms> playerPlatforms, List<Platforms> attackPlatforms)
@@ -169,9 +234,10 @@ namespace MohawkGame2D
                 //Draw.Circle(platLeft, platTop, 5);
                 //Draw.Circle(platRight, platTop, 5);
 
+
                 if (!overlap) continue;
 
-                Console.WriteLine(overlap);
+                
 
                 float fromTop = playerBottom - platTop;
                 float fromBottom = platBottom - playerTop;
@@ -179,6 +245,10 @@ namespace MohawkGame2D
                 float fromRight = platRight - playerLeft;
                 bool isVertical = ((fromTop < fromLeft && fromTop < fromRight) && (fromBottom < fromLeft && fromBottom < fromRight));
                 //errors out but fixes if an or statement is here
+
+                isPlayerFalling = false;
+                //jumpInitiated = false;
+                Console.WriteLine("jump initiated false");
 
                 if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
                 {
@@ -191,6 +261,7 @@ namespace MohawkGame2D
 
                     Gravity();
                     isPlayerGrounded = false;
+                    jumpInitiated = false;
                     return true;
 
                 }
@@ -203,6 +274,7 @@ namespace MohawkGame2D
 
                     Gravity();
                     isPlayerGrounded = false;
+                    jumpInitiated = false;
                     return false;
                 }
                 else if (!isVertical)
@@ -216,6 +288,7 @@ namespace MohawkGame2D
                         //playerCentre.X -= fromLeft;
 
                         playerVelocity.X = playerVelocity.X * Time.DeltaTime;
+                        jumpInitiated = false;
 
                         return true;
                     }
@@ -225,6 +298,7 @@ namespace MohawkGame2D
                         //playerCentre.X += fromRight;  Made player teleport to left or right side upon touching platform
 
                         playerVelocity.X = playerVelocity.X * Time.DeltaTime;
+                        jumpInitiated = false;
 
                         return true;
                     }

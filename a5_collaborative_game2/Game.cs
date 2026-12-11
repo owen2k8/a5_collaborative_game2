@@ -1,6 +1,7 @@
 ﻿// Include the namespaces (code libraries) you need below.
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Numerics;
 
 // The namespace your code is in.
@@ -16,8 +17,8 @@ namespace MohawkGame2D
         /// </summary>
         /// 
 
-        List<Platform> Platforms = new List<Platform>();
-        int current_level = 3;
+        public List<Platform> Platforms = new List<Platform>();
+        int current_level = 1;
 
         Character player = new Character(
             new Vector2(200, 450), // Starting position
@@ -73,7 +74,10 @@ namespace MohawkGame2D
                     hitboxes[i].position = level_platforms_1.platforms_1[i].position;
                     hitboxes[i].size = level_platforms_1.platforms_1[i].size;
 
-                    Platforms.Add(hitboxes[i]);
+                    if (!Platforms.Contains(hitboxes[i]))
+                    {
+                        Platforms.Add(hitboxes[i]);
+                    }
 
                     hitboxes[i].Update();
                 }
@@ -121,6 +125,7 @@ namespace MohawkGame2D
                 }
 
             }
+
         }
     }
 
