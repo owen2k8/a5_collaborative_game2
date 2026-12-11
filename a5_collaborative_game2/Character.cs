@@ -58,7 +58,6 @@ namespace MohawkGame2D
             Draw.Rectangle(playerCentre.X, playerCentre.Y, playerWidth, playerHeight);
 
             Draw.SetFillColor(Color.Red);
-            Draw.Circle(playerCentre.X, playerCentre.Y, 5);
 
         }
 
@@ -158,8 +157,21 @@ namespace MohawkGame2D
                 float platBottom = platform.position.Y + platform.size.Y;
 
                 bool overlap = playerRight > platLeft && playerLeft < platRight &&
-                               playerBottom > platTop && playerTop < platBottom;
+                               playerBottom > platTop && playerBottom < platBottom;
+
+                //fallback overlap bool if it stops working
+                //bool overlap = playerRight > platLeft && playerLeft < platRight &&
+                //playerBottom > platTop && playerBottom < platBottom;
+
+                //Draw.Circle(playerLeft, playerBottom, 5);
+                //Draw.Circle(playerRight, playerBottom, 5);
+
+                //Draw.Circle(platLeft, platTop, 5);
+                //Draw.Circle(platRight, platTop, 5);
+
                 if (!overlap) continue;
+
+                Console.WriteLine(overlap);
 
                 float fromTop = playerBottom - platTop;
                 float fromBottom = platBottom - playerTop;
