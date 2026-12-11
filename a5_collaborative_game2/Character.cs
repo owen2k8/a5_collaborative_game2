@@ -157,6 +157,15 @@ namespace MohawkGame2D
                 float platTop = platform.position.Y;
                 float platBottom = platform.position.Y + platform.size.Y;
 
+                Vector2 plat_top_left = platform.position;
+                Vector2 plat_top_right = new Vector2((platform.position.X + platform.size.X), platform.position.Y);
+
+                Vector2 plat_bottom_left = new Vector2((platform.position.X), (platform.position.Y + platform.size.Y));
+                Vector2 plat_bottom_right = new Vector2((platform.position.X + platform.size.X), (platform.position.Y + platform.size.Y));
+
+                //Draw.Circle(plat_bottom_left.X, plat_bottom_left.Y, 5);
+                //Draw.Circle(plat_bottom_right.X, plat_bottom_right.Y, 5);
+
                 bool overlap = playerRight > platLeft && playerLeft < platRight &&
                                playerBottom > platTop && playerTop < platBottom;
                 if (!overlap) continue;
@@ -167,6 +176,12 @@ namespace MohawkGame2D
                 float fromRight = platRight - playerLeft;
                 bool isVertical = ((fromTop < fromLeft && fromTop < fromRight) && (fromBottom < fromLeft && fromBottom < fromRight));
                 //errors out but fixes if an or statement is here
+
+
+                //if (playerCentre.X > plat_bottom_left.X  && playerCentre.X < plat_bottom_right.X && playerCentre.Y == plat_bottom_left.Y)
+                //{
+                    //playerVelocity = new Vector2(360, 180);
+                //}
 
                 if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
                 {
