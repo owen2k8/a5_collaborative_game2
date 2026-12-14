@@ -27,7 +27,14 @@ namespace MohawkGame2D
         public float y_ground = 0;
         bool isStageClear = false;
 
+        Texture2D character_image = Graphics.LoadTexture("../../../assets/graphics/placeholder2.png");
 
+        public bool facing_left = false;
+        public bool facing_right = true;
+        public bool jumping_facing_left = false;
+        public bool jumping_facing_right = false;
+        public bool walking_facing_left = false;
+        public bool walking_facing_right = false;
 
         public Character(Vector2 g_playerCentre, Vector2 playerVelocity, int playerHeight, int playerWidth, bool isPlayerGrounded)      // put in "this." all variables
         {
@@ -48,23 +55,77 @@ namespace MohawkGame2D
 
         public void Update(Game game)
         {
-            DrawCharacter();
+            DrawCharacter(game);
             Movement(game);
+
+            Graphics.Draw(character_image, playerCentre);
 
 
             game.Platforms.Clear();
+
 
             //Collision();
             //Console.WriteLine(playerVelocity);
         }
 
-        public void DrawCharacter()
+        public void DrawCharacter(Game game)
         {
             // Draw Character
+
+            List<Platform> Platforms = game.GetPlatforms();
+
             Draw.SetFillColor(Color.Green);
             Draw.Rectangle(playerCentre.X, playerCentre.Y, playerWidth, playerHeight);
 
             Draw.SetFillColor(Color.Red);
+
+            if (Input.IsKeyboardKeyDown(KeyboardKey.A))
+            {
+                character_image = Graphics.LoadTexture("../../../assets/graphics/left_idle_facing.png"); //facing left - idle
+
+                facing_left = true;
+                facing_right = false;
+
+                if (isPlayerFalling == true || jumpInitiated == true)
+                {
+                    character_image = Graphics.LoadTexture("../../../assets/graphics/fallingplaceholder.png"); //facing left - falling/jumping
+                }
+            }
+            else if (Input.IsKeyboardKeyDown(KeyboardKey.D))
+            {
+                character_image = Graphics.LoadTexture("../../../assets/graphics/right_idle_facing.png"); //facing right - idle
+
+                facing_left = false;
+                facing_right = true;
+
+                if (isPlayerFalling == true || jumpInitiated == true)
+                {
+                    character_image = Graphics.LoadTexture("../../../assets/graphics/rightplaceholderfalling.png"); //facing right - falling/jumping
+                }
+            }
+            else
+            {
+                if (facing_left)
+                {
+                    character_image = Graphics.LoadTexture("../../../assets/graphics/left_idle_placeholder.png"); // facing left - idle
+
+                    if (jumpInitiated)
+                    {
+                        character_image = Graphics.LoadTexture("../../../assets/graphics/fallingplaceholder.png"); //facing left - falliing/jumping
+                    }
+
+                }
+                else if (facing_right)
+                {
+                    character_image = Graphics.LoadTexture("../../../assets/graphics/right_idle_placeholder.png"); //facing right - idle
+
+                    if (jumpInitiated)
+                    {
+                        character_image = Graphics.LoadTexture("../../../assets/graphics/rightplaceholderfalling.png"); //facing right - falling/jumping
+                    }
+
+                }
+            }
 
         }
 
@@ -92,6 +153,7 @@ namespace MohawkGame2D
                 isPlayerGrounded = true;
                 jumpDelay = 0;
                 playerVelocity = new Vector2(360, 180);
+                jumpInitiated = false;
                 //what changes
             }
 
@@ -121,6 +183,8 @@ namespace MohawkGame2D
             if (Input.IsKeyboardKeyDown(KeyboardKey.A) && playerCentre.X > 0 || Input.IsKeyboardKeyDown(KeyboardKey.Left) && playerCentre.X > 0)
             {
                 playerCentre.X -= playerVelocity.X * Time.DeltaTime;
+                facing_left = true;
+                facing_right = false;
 
                 if (isPlayerFalling == false && jumpInitiated == false)
                 {
@@ -133,6 +197,8 @@ namespace MohawkGame2D
             if (Input.IsKeyboardKeyDown(KeyboardKey.D) && playerCentre.X < 720 - playerWidth || Input.IsKeyboardKeyDown(KeyboardKey.Right) && playerCentre.X < 1280 + playerWidth)
             {
                 playerCentre.X += playerVelocity.X * Time.DeltaTime;
+                facing_left = false;
+                facing_right = true;
 
                 if (isPlayerFalling == false && jumpInitiated == false)
                 {
@@ -191,7 +257,6 @@ namespace MohawkGame2D
                 isPlayerFalling = true;
                 false_platforms = 0;
                 isPlayerGrounded = false;
-                Console.WriteLine("not on any platforms");
                 return false;
             }
 
@@ -207,8 +272,6 @@ namespace MohawkGame2D
             float playerRight = playerCentre.X + playerWidth;
             float playerTop = playerCentre.Y;
             float playerBottom = playerCentre.Y + playerHeight;
-
-            Console.WriteLine(playerBottom);
 
             if (playerTop > 1200)
             {
@@ -255,7 +318,7 @@ namespace MohawkGame2D
                 //errors out but fixes if an or statement is here
 
                 isPlayerFalling = false;
-                //jumpInitiated = false;
+
                 Console.WriteLine("jump initiated false");
 
                 if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
@@ -267,7 +330,6 @@ namespace MohawkGame2D
 
                     Gravity();
                     isPlayerGrounded = false;
-                    jumpInitiated = false;
                     return true;
 
                 }
@@ -278,7 +340,6 @@ namespace MohawkGame2D
 
                     Gravity();
                     isPlayerGrounded = false;
-                    jumpInitiated = false;
                     return false;
                 }
                 else if (!isVertical)
@@ -290,7 +351,6 @@ namespace MohawkGame2D
                         //playerCentre.X -= fromLeft;
 
                         playerVelocity.X = playerVelocity.X * Time.DeltaTime;
-                        jumpInitiated = false;
 
                         return true;
                     }
@@ -300,7 +360,6 @@ namespace MohawkGame2D
                         //playerCentre.X += fromRight;  Made player teleport to left or right side upon touching platform
 
                         playerVelocity.X = playerVelocity.X * Time.DeltaTime;
-                        jumpInitiated = false;
 
                         return true;
                     }

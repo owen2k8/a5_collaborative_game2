@@ -18,13 +18,13 @@ namespace MohawkGame2D
         /// 
 
         public List<Platform> Platforms = new List<Platform>();
-        public static int current_level = 3;
+        public static int current_level = 1;
 
         Character player = new Character(
             new Vector2(200, 450), // Starting position
             new Vector2(0, 0),      // starting velocity
-            60,                     // height
-            30,                     // width
+            70,                     // height
+            70,                     // width
             true
             );
 
