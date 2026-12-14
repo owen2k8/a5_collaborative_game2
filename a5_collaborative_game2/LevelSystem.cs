@@ -20,7 +20,7 @@ namespace MohawkGame2D
                 // Base platform
                 if (i == 0)
                 {
-                    platforms_1[i].position = new Vector2(1175, 25);
+                    platforms_1[i].position = new Vector2(0, 1175);
                     platforms_1[i].size = new Vector2(1200, 25);
                 }
                 // Platform 1
@@ -134,7 +134,7 @@ namespace MohawkGame2D
                 // Base platform
                 if (i == 0)
                 {
-                    platforms_2[i].position = new Vector2(1175, 25);
+                    platforms_2[i].position = new Vector2(0, 1175);
                     platforms_2[i].size = new Vector2(1200, 25);
                 }
                 // Platform 1
@@ -243,7 +243,7 @@ namespace MohawkGame2D
                 // Base platform
                 if (i == 0)
                 {
-                    platforms_3[i].position = new Vector2(1175, 25);
+                    platforms_3[i].position = new Vector2(0, 1175);
                     platforms_3[i].size = new Vector2(1200, 25);
                 }
 

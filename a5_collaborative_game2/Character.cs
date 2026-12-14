@@ -322,7 +322,7 @@ namespace MohawkGame2D
             {
                 Console.WriteLine("yeah");
                 Game.current_level++;
-                playerCentre = new Vector2 (350, 1115);
+                playerCentre = new Vector2 (350, 1105);
             }
             else if (playerTop <= 0 && Game.current_level >= 4)
             {
