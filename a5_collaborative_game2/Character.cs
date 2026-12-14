@@ -51,6 +51,7 @@ namespace MohawkGame2D
             DrawCharacter();
             Movement(game);
 
+            
             game.Platforms.Clear();
 
             //Collision();
@@ -316,9 +317,16 @@ namespace MohawkGame2D
 
                 Console.WriteLine("4");
             }
-            else if (playerTop <= 200) 
+            Console.WriteLine(playerTop);
+            if (playerTop <= 0)
             {
-                isStageClear = true;
+                Console.WriteLine("yeah");
+                Game.current_level++;
+                playerCentre = new Vector2 (350, 1115);
+            }
+            else if (playerTop <= 0 && Game.current_level >= 4)
+            {
+                // draw win screen
             }
 
             return false;

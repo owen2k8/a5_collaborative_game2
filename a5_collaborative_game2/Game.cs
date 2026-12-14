@@ -18,7 +18,7 @@ namespace MohawkGame2D
         /// 
 
         public List<Platform> Platforms = new List<Platform>();
-        int current_level = 1;
+        public static int current_level = 1;
 
         Character player = new Character(
             new Vector2(200, 450), // Starting position
@@ -58,6 +58,8 @@ namespace MohawkGame2D
             Window.ClearBackground(255, 255, 255);
 
             player.Update(this);
+
+            
 
             if (current_level == 1)
             {

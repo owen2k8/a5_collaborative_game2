@@ -16,7 +16,7 @@ namespace MohawkGame2D
             {
 
                 platforms_1[i] = new Platform();
-
+                platforms_1[i].level = 1;
                 // Base platform
                 if (i == 0)
                 {
@@ -119,7 +119,6 @@ namespace MohawkGame2D
 
     }
 
-
     public class Level_2
     {
         public Platform[] platforms_2 = new Platform[13];
@@ -130,6 +129,7 @@ namespace MohawkGame2D
             {
 
                 platforms_2[i] = new Platform();
+                platforms_2[i].level = 2;
 
                 // Base platform
                 if (i == 0)
@@ -227,8 +227,6 @@ namespace MohawkGame2D
 
     }
 
-
-
     public class Level_3
     {
         public Platform[] platforms_3 = new Platform[9];
@@ -239,6 +237,7 @@ namespace MohawkGame2D
             {
 
                 platforms_3[i] = new Platform();
+                platforms_3[i].level = 3;
 
                 // Base platform
                 // Base platform
@@ -314,9 +313,15 @@ namespace MohawkGame2D
 
     }
 
+    public class ClearPlatforms()
+    {
+        //foreach(Platform platforms_1 in platforms_1.toList(14))
+        //    {}
+    }
 
     public class Platform
     {
+        public int level = 1;
         public Vector2 position = new Vector2();
         public Vector2 size = new Vector2();
 
@@ -329,5 +334,4 @@ namespace MohawkGame2D
         //public Vector2 top_left = new Vector2();
         //public Vector2 top_right = new Vector2();
     }
-
 }
