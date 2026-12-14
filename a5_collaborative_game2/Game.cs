@@ -18,7 +18,7 @@ namespace MohawkGame2D
         /// 
 
         public List<Platform> Platforms = new List<Platform>();
-        public static int current_level = 1;
+        public static int current_level = 3;
 
         Character player = new Character(
             new Vector2(200, 450), // Starting position
@@ -65,7 +65,7 @@ namespace MohawkGame2D
             {
 
                 Level_1 level_platforms_1 = new Level_1();
-                Platform[] hitboxes = new Platform[14];
+                Platform[] hitboxes = new Platform[19];
 
                 level_platforms_1.Update();
 
@@ -89,7 +89,7 @@ namespace MohawkGame2D
             {
 
                 Level_2 level_platforms_2 = new Level_2();
-                Platform[] hitboxes = new Platform[13];
+                Platform[] hitboxes = new Platform[18];
 
                 level_platforms_2.Update();
 
@@ -110,7 +110,7 @@ namespace MohawkGame2D
             {
 
                 Level_3 level_platforms_3 = new Level_3();
-                Platform[] hitboxes = new Platform[9];
+                Platform[] hitboxes = new Platform[14];
 
                 level_platforms_3.Update();
 

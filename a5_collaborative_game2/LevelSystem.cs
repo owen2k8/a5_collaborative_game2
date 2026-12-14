@@ -8,7 +8,7 @@ namespace MohawkGame2D
 
     public class Level_1
     {
-        public Platform[] platforms_1 = new Platform[14]; //14
+        public Platform[] platforms_1 = new Platform[19]; //14
 
         public void Visualize()
         {
@@ -108,6 +108,26 @@ namespace MohawkGame2D
                     platforms_1[i].position = new Vector2(200, 125);
                     platforms_1[i].size = new Vector2(50, 25);
                 }
+                else if (i == 15)
+                {
+                    platforms_1[i].position = new Vector2(150, 1175); //1175
+                    platforms_1[i].size = new Vector2(150, 25);
+                }
+                else if (i == 16)
+                {
+                    platforms_1[i].position = new Vector2(300, 1175); //1175
+                    platforms_1[i].size = new Vector2(150, 25);
+                }
+                else if (i == 17)
+                {
+                    platforms_1[i].position = new Vector2(450, 1175); //1175
+                    platforms_1[i].size = new Vector2(150, 25);
+                }
+                else if (i == 18)
+                {
+                    platforms_1[i].position = new Vector2(600, 1175); //1175
+                    platforms_1[i].size = new Vector2(150, 25);
+                }
             }
 
 
@@ -122,7 +142,7 @@ namespace MohawkGame2D
 
     public class Level_2
     {
-        public Platform[] platforms_2 = new Platform[13];
+        public Platform[] platforms_2 = new Platform[18];
 
         public void Visualize()
         {
@@ -135,8 +155,8 @@ namespace MohawkGame2D
                 // Base platform
                 if (i == 0)
                 {
-                    platforms_2[i].position = new Vector2(0, 1175);
-                    platforms_2[i].size = new Vector2(1200, 25);
+                    platforms_2[i].position = new Vector2(50, 1175);
+                    platforms_2[i].size = new Vector2(150, 25);
                 }
                 // Platform 1
                 else if (i == 1)
@@ -216,6 +236,26 @@ namespace MohawkGame2D
                     platforms_2[i].position = new Vector2(350, 175);
                     platforms_2[i].size = new Vector2(50, 25);
                 }
+                else if (i == 14)
+                {
+                    platforms_2[i].position = new Vector2(150, 1175); //1175
+                    platforms_2[i].size = new Vector2(150, 25);
+                }
+                else if (i == 15)
+                {
+                    platforms_2[i].position = new Vector2(300, 1175); //1175
+                    platforms_2[i].size = new Vector2(150, 25);
+                }
+                else if (i == 16)
+                {
+                    platforms_2[i].position = new Vector2(450, 1175); //1175
+                    platforms_2[i].size = new Vector2(150, 25);
+                }
+                else if (i == 17)
+                {
+                    platforms_2[i].position = new Vector2(600, 1175); //1175
+                    platforms_2[i].size = new Vector2(150, 25);
+                }
             }
 
 
@@ -230,7 +270,7 @@ namespace MohawkGame2D
 
     public class Level_3
     {
-        public Platform[] platforms_3 = new Platform[9];
+        public Platform[] platforms_3 = new Platform[14];
 
         public void Visualize()
         {
@@ -245,7 +285,7 @@ namespace MohawkGame2D
                 if (i == 0)
                 {
                     platforms_3[i].position = new Vector2(0, 1175);
-                    platforms_3[i].size = new Vector2(1200, 25);
+                    platforms_3[i].size = new Vector2(150, 25);
                 }
 
                 // Platform 1
@@ -301,6 +341,26 @@ namespace MohawkGame2D
                 {
                     platforms_3[i].position = new Vector2(350, 125);
                     platforms_3[i].size = new Vector2(50, 25);
+                }
+                else if (i == 10)
+                {
+                    platforms_3[i].position = new Vector2(150, 1175); //1175
+                    platforms_3[i].size = new Vector2(150, 25);
+                }
+                else if (i == 11)
+                {
+                    platforms_3[i].position = new Vector2(300, 1175); //1175
+                    platforms_3[i].size = new Vector2(150, 25);
+                }
+                else if (i == 12)
+                {
+                    platforms_3[i].position = new Vector2(450, 1175); //1175
+                    platforms_3[i].size = new Vector2(150, 25);
+                }
+                else if (i == 13)
+                {
+                    platforms_3[i].position = new Vector2(600, 1175); //1175
+                    platforms_3[i].size = new Vector2(150, 25);
                 }
             }
 

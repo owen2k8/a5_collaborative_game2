@@ -210,6 +210,11 @@ namespace MohawkGame2D
 
             Console.WriteLine(playerBottom);
 
+            if (playerTop > 1200)
+            {
+                playerCentre = new Vector2(350, 1105);
+            }
+
             // Combine both lists if you like:
             List<Platform> allPlatforms = new List<Platform>();
             allPlatforms.AddRange(playerPlatforms);
