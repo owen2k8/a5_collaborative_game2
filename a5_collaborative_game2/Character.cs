@@ -51,7 +51,7 @@ namespace MohawkGame2D
             DrawCharacter();
             Movement(game);
 
-            
+
             game.Platforms.Clear();
 
             //Collision();
@@ -208,6 +208,8 @@ namespace MohawkGame2D
             float playerTop = playerCentre.Y;
             float playerBottom = playerCentre.Y + playerHeight;
 
+            Console.WriteLine(playerBottom);
+
             // Combine both lists if you like:
             List<Platform> allPlatforms = new List<Platform>();
             allPlatforms.AddRange(playerPlatforms);
@@ -258,8 +260,6 @@ namespace MohawkGame2D
                     playerVelocity.Y = speed * 0.65f;
                     //isPlayerGrounded = true;
 
-                    Console.WriteLine("1");
-
                     Gravity();
                     isPlayerGrounded = false;
                     jumpInitiated = false;
@@ -271,8 +271,6 @@ namespace MohawkGame2D
                     //playerCentre.Y += fromBottom;
                     playerVelocity.Y += speed * 0.65f;
 
-                    Console.WriteLine("2");
-
                     Gravity();
                     isPlayerGrounded = false;
                     jumpInitiated = false;
@@ -280,8 +278,6 @@ namespace MohawkGame2D
                 }
                 else if (!isVertical)
                 {
-
-                    Console.WriteLine("3");
 
                     if (fromLeft < fromRight)
                     {
@@ -317,7 +313,7 @@ namespace MohawkGame2D
 
                 Console.WriteLine("4");
             }
-            Console.WriteLine(playerTop);
+            //Console.WriteLine(playerTop);
             if (playerTop <= 0)
             {
                 Console.WriteLine("yeah");

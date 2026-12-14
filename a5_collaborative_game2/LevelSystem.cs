@@ -8,7 +8,7 @@ namespace MohawkGame2D
 
     public class Level_1
     {
-        public Platform[] platforms_1 = new Platform[14];
+        public Platform[] platforms_1 = new Platform[14]; //14
 
         public void Visualize()
         {
@@ -17,11 +17,12 @@ namespace MohawkGame2D
 
                 platforms_1[i] = new Platform();
                 platforms_1[i].level = 1;
+
                 // Base platform
                 if (i == 0)
                 {
-                    platforms_1[i].position = new Vector2(0, 1175);
-                    platforms_1[i].size = new Vector2(1200, 25);
+                    platforms_1[i].position = new Vector2(0, 1175); //1175
+                    platforms_1[i].size = new Vector2(150, 25);
                 }
                 // Platform 1
                 else if (i == 1)
