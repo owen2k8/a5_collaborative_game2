@@ -55,17 +55,15 @@ namespace MohawkGame2D
 
         public void Update(Game game)
         {
-            DrawCharacter(game);
-            Movement(game);
+            if (Game.current_level != 4)
+            {
+                DrawCharacter(game);
+                Movement(game);
 
-            Graphics.Draw(character_image, playerCentre);
+                Graphics.Draw(character_image, playerCentre);
 
-
-            game.Platforms.Clear();
-
-
-            //Collision();
-            //Console.WriteLine(playerVelocity);
+                game.Platforms.Clear();
+            }
         }
 
         public void DrawCharacter(Game game)
@@ -144,7 +142,7 @@ namespace MohawkGame2D
             {
                 jumpInitiated = true;
                 playerVelocity = new Vector2(360, 180);
-                playerVelocity.Y += speed * 0.65f;
+                playerVelocity.Y += speed * 0.75f;
                 isPlayerGrounded = false;
             }
             // Land on the surface
@@ -276,9 +274,11 @@ namespace MohawkGame2D
             if (playerTop > 1200)
             {
                 playerCentre = new Vector2(350, 1105);
+                playerVelocity = new Vector2(360, 180);
+
             }
 
-            // Combine both lists if you like:
+            
             List<Platform> allPlatforms = new List<Platform>();
             allPlatforms.AddRange(playerPlatforms);
             //allPlatforms.AddRange(attackPlatforms);
@@ -319,8 +319,6 @@ namespace MohawkGame2D
 
                 isPlayerFalling = false;
 
-                Console.WriteLine("jump initiated false");
-
                 if (fromTop < fromLeft && fromTop < fromRight && playerVelocity.Y >= 0)
                 {
                     //playerCentre.Y -= fromTop;
@@ -347,7 +345,6 @@ namespace MohawkGame2D
 
                     if (fromLeft < fromRight)
                     {
-                        Console.WriteLine("left");
                         //playerCentre.X -= fromLeft;
 
                         playerVelocity.X = playerVelocity.X * Time.DeltaTime;
@@ -356,7 +353,6 @@ namespace MohawkGame2D
                     }
                     else
                     {
-                        Console.WriteLine("right");
                         //playerCentre.X += fromRight;  Made player teleport to left or right side upon touching platform
 
                         playerVelocity.X = playerVelocity.X * Time.DeltaTime;
@@ -368,25 +364,24 @@ namespace MohawkGame2D
 
 
             // walls / player area
-            if (playerTop <= 300 && playerBottom >= 550 || playerRight >= 600 && playerLeft <= 200) //check if and/or statements are declared properly
+            if (playerTop <= 300 && playerBottom >= 550 || playerRight >= 600 && playerLeft <= 200)
             {
                 playerCentre.X = 390;
                 playerCentre.Y = 420;
-                //currentHealth -= 1; idk if there will be health
                 playerVelocity = Vector2.Zero;
-
-                Console.WriteLine("4");
             }
             //Console.WriteLine(playerTop);
             if (playerTop <= 0)
             {
-                Console.WriteLine("yeah");
                 Game.current_level++;
                 playerCentre = new Vector2 (350, 1105);
             }
-            else if (playerTop <= 0 && Game.current_level >= 4)
+            
+            if (playerTop <= 0 && Game.current_level >= 4)
             {
-                // draw win screen
+                Draw.SetFillColor(Color.Green);
+                Draw.Rectangle(0, 0, Window.Size.X, Window.Size.Y);
+                
             }
 
             return false;

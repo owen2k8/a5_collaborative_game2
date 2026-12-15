@@ -21,7 +21,7 @@ namespace MohawkGame2D
         public static int current_level = 1;
 
         Character player = new Character(
-            new Vector2(200, 450), // Starting position
+            new Vector2(350, 1050), // Starting position
             new Vector2(0, 0),      // starting velocity
             70,                     // height
             70,                     // width
@@ -125,6 +125,18 @@ namespace MohawkGame2D
 
                     hitboxes[i].Update();
                 }
+
+            }
+
+            else if (current_level == 4)
+            {
+                Window.ClearBackground(Color.White);
+                Vector2 game_win_text = new Vector2();
+                game_win_text.X = (Window.Size.X / 2) - 75;
+                game_win_text.Y = (Window.Size.Y / 2) - 15;
+
+                Text.Color = Color.Green;
+                Text.Draw("YOU WIN!", game_win_text);
 
             }
 
