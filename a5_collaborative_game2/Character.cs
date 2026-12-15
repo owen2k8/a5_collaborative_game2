@@ -65,7 +65,7 @@ namespace MohawkGame2D
                 Movement(game);
 
                 //draws character sprite
-                Graphics.Draw(character_image, playerCentre);
+                //Graphics.Draw(character_image, playerCentre);
 
                 //clears platforms list
                 game.Platforms.Clear();
